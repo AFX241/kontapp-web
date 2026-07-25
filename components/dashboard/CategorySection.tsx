@@ -15,17 +15,14 @@ interface Props {
 
 export default function CategorySection({ title, tools }: Props) {
   return (
-    <section className="mb-16">
-      <h2 className="mb-6 text-2xl font-bold text-slate-800">
+    <section className="mt-16 mb-16">
+      <h2 className="mb-8 flex items-center gap-2 text-3xl font-bold text-slate-800">
         {title}
       </h2>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((tool) => (
-          <ToolCard
-            key={tool.title}
-            {...tool}
-          />
+          <ToolCard key={tool.title} {...tool} />
         ))}
       </div>
     </section>

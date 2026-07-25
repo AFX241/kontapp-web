@@ -9,8 +9,9 @@ import {
   Wallet,
 } from "lucide-react";
 
-import CalculatorCard from "../../components/calculators/CalculatorCard";
-import { CONFIG } from "../../lib/config";
+import PageHeader from "@/components/layout/PageHeader";
+import CalculatorCard from "@/components/calculators/CalculatorCard";
+import { CONFIG } from "@/lib/config";
 
 export default function CalculadoraIGV() {
   const [modo, setModo] = useState<"con" | "sin">("con");
@@ -20,7 +21,8 @@ export default function CalculadoraIGV() {
     CONFIG.TASAS_IGV[0].valor
   );
 
-  const [tasaPersonalizada, setTasaPersonalizada] = useState("18");
+  const [tasaPersonalizada, setTasaPersonalizada] =
+    useState("18");
 
   const valor = Number(monto) || 0;
 
@@ -65,17 +67,14 @@ Total: S/ ${total.toFixed(2)}`;
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 py-12">
-      <div className="mx-auto max-w-4xl rounded-3xl bg-white p-10 shadow-lg">
+    <>
+      <PageHeader
+        title="Calculadora de IGV"
+        description="Calcula el IGV incluido o por agregar con distintas tasas y obtén el detalle de la base imponible, impuesto y total."
+        icon={Calculator}
+      />
 
-        <h1 className="text-4xl font-bold text-slate-900">
-          Calculadora de IGV
-        </h1>
-
-        <p className="mt-2 text-slate-500">
-          Calcula montos con cualquier tasa de IGV.
-        </p>
-
+      <div className="rounded-3xl bg-white p-8 shadow-lg">
         {/* Tasa */}
         <div className="mt-8">
           <label className="mb-2 block font-medium">
@@ -155,11 +154,10 @@ Total: S/ ${total.toFixed(2)}`;
         </div>
 
         {/* Botones */}
-        <div className="mt-8 flex gap-4">
-
+        <div className="mt-8 flex flex-wrap gap-4">
           <button
             onClick={copiar}
-            className="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-white hover:bg-blue-700"
+            className="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-white transition hover:bg-blue-700"
           >
             <Copy size={18} />
             Copiar
@@ -167,17 +165,15 @@ Total: S/ ${total.toFixed(2)}`;
 
           <button
             onClick={limpiar}
-            className="flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 hover:bg-slate-100"
+            className="flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 transition hover:bg-slate-100"
           >
             <RotateCcw size={18} />
             Limpiar
           </button>
-
         </div>
 
         {/* Resultados */}
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-
           <CalculatorCard
             title="Base Imponible"
             value={`S/ ${subtotal.toFixed(2)}`}
@@ -197,9 +193,8 @@ Total: S/ ${total.toFixed(2)}`;
             icon={Wallet}
             color="bg-emerald-50"
           />
-
         </div>
-
       </div>
-    </main>
-  );}
+    </>
+  );
+}

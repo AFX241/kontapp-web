@@ -10,22 +10,28 @@ import {
 
 export const toolCategories = [
   {
-    title: "📊 Calculadoras",
-    tools: [
-      {
-        title: "Calculadora IGV",
-        description: "Calcula montos con y sin IGV.",
-        href: "/calculadora-igv",
-        icon: Calculator,
-      },
-     {
-  title: "Quinta Categoría",
-  description: "Calcula la retención de renta de quinta categoría.",
-  href: "/quinta-categoria",
-  icon: Wallet,
+  title: "Laboral",
+  tools: [
+    {
+      title: "Quinta Categoría",
+      href: "/quinta-categoria",
+      description: "Calculadora de renta de quinta.",
+      icon: Wallet,
+    },
+    {
+      title: "CTS",
+      href: "/cts",
+      description: "Compensación por Tiempo de Servicios.",
+      icon: Briefcase,
+    },
+    {
+      title: "Gratificaciones",
+      href: "/gratificaciones",
+      description: "Calculadora laboral.",
+      icon: Gift,
+    },
+  ],
 },
-    ],
-  },
 
   {
     title: "🏛 SUNAT",

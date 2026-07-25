@@ -1,22 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import QuintaForm from "../../components/quinta/QuintaForm";
-import QuintaResultados from "../../components/quinta/QuintaResultados";
-import QuintaDetalle from "../../components/quinta/QuintaDetalle";
-import { calcularQuinta } from "../../lib/calcularQuinta";
+import { Briefcase } from "lucide-react";
+
+import PageHeader from "@/components/layout/PageHeader";
+import QuintaForm from "@/components/quinta/QuintaForm";
+import QuintaResultados from "@/components/quinta/QuintaResultados";
+import QuintaDetalle from "@/components/quinta/QuintaDetalle";
+import { calcularQuinta } from "@/lib/calcularQuinta";
 
 export default function QuintaCategoria() {
   const [sueldo, setSueldo] = useState("");
   const [gratificaciones, setGratificaciones] = useState("2");
   const [bonificacion, setBonificacion] = useState("9");
   const [asignacion, setAsignacion] = useState("no");
-
   const [horasExtras, setHorasExtras] = useState("");
   const [bonos, setBonos] = useState("");
-
   const [mesIngreso, setMesIngreso] = useState(1);
-
   const [mesCalculo, setMesCalculo] = useState(
     new Date().getMonth() + 1
   );
@@ -44,17 +44,14 @@ export default function QuintaCategoria() {
   ]);
 
   return (
-    <main className="min-h-screen bg-slate-50 py-12">
-      <div className="mx-auto max-w-6xl rounded-3xl bg-white p-10 shadow-xl">
+    <>
+      <PageHeader
+        title="Calculadora Quinta Categoría"
+        description="Calcula la proyección anual de ingresos y la retención mensual del Impuesto a la Renta de Quinta Categoría."
+        icon={Briefcase}
+      />
 
-        <h1 className="text-4xl font-bold text-slate-900">
-          Calculadora Quinta Categoría
-        </h1>
-
-        <p className="mt-2 text-slate-500">
-          Proyección anual de ingresos.
-        </p>
-
+      <div className="rounded-3xl bg-white p-10 shadow-xl">
         <QuintaForm
           sueldo={sueldo}
           setSueldo={setSueldo}
@@ -74,16 +71,19 @@ export default function QuintaCategoria() {
           setMesCalculo={setMesCalculo}
         />
 
-        <QuintaResultados
-          ingresoAnual={resultado.ingresoAnual}
-          rentaNeta={resultado.rentaNeta}
-          impuesto={resultado.impuesto}
-          retencionMensual={resultado.retencionMensual}
-        />
+        <div className="mt-10">
+          <QuintaResultados
+            ingresoAnual={resultado.ingresoAnual}
+            rentaNeta={resultado.rentaNeta}
+            impuesto={resultado.impuesto}
+            retencionMensual={resultado.retencionMensual}
+          />
+        </div>
 
-        <QuintaDetalle detalle={resultado} />
-
+        <div className="mt-10">
+          <QuintaDetalle detalle={resultado} />
+        </div>
       </div>
-    </main>
+    </>
   );
 }

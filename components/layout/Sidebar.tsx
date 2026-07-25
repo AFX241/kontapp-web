@@ -1,64 +1,157 @@
 "use client";
 
 import Link from "next/link";
-import { Home, Calculator, Landmark, Briefcase } from "lucide-react";
+import { usePathname } from "next/navigation";
+import {
+  Home,
+  Calculator,
+  Landmark,
+  Briefcase,
+  Building2,
+  Settings,
+  ChevronRight,
+  Gift,
+} from "lucide-react";
+
+const sections = [
+  {
+    title: "Principal",
+    items: [
+      {
+        name: "Dashboard",
+        href: "/",
+        icon: Home,
+      },
+    ],
+  },
+  {
+    title: "Tributario",
+    items: [
+      {
+        name: "Calculadora IGV",
+        href: "/calculadora-igv",
+        icon: Calculator,
+      },
+      {
+        name: "SUNAT",
+        href: "/sunat",
+        icon: Landmark,
+        disabled: true,
+      },
+    ],
+  },
+  {
+    title: "Laboral",
+    items: [
+      {
+        name: "Quinta Categoría",
+        href: "/quinta-categoria",
+        icon: Briefcase,
+      },
+      {
+        name: "CTS",
+        href: "/cts",
+        icon: Briefcase,
+      },
+      {
+  name: "Gratificaciones",
+  href: "/gratificaciones",
+  icon: Gift,
+},
+    ],
+  },
+  {
+    title: "Sistema",
+    items: [
+      {
+        name: "Empresas",
+        href: "/empresas",
+        icon: Building2,
+        disabled: true,
+      },
+      {
+        name: "Configuración",
+        href: "/configuracion",
+        icon: Settings,
+        disabled: true,
+      },
+    ],
+  },
+];
 
 export default function Sidebar() {
+  const pathname = usePathname();
+
   return (
-    <aside className="w-64 border-r bg-white p-6">
-      <h2 className="mb-8 text-2xl font-bold text-blue-600">
-        KontApp
-      </h2>
+    <aside className="sticky top-24 h-[calc(100vh-7rem)] w-72 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-      <nav className="space-y-6">
+      <div className="mb-8">
+        <h2 className="text-xl font-bold text-slate-800">
+          Panel
+        </h2>
 
-        <div>
-          <Link
-            href="/"
-            className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-100"
-          >
-            <Home size={18} />
-            Dashboard
-          </Link>
-        </div>
+        <p className="text-sm text-slate-500">
+          Herramientas Contables
+        </p>
+      </div>
 
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase text-slate-500">
-            Calculadoras
+      {sections.map((section) => (
+        <div key={section.title} className="mb-8">
+
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+            {section.title}
           </p>
 
-          <Link
-            href="/calculadora-igv"
-            className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-100"
-          >
-            <Calculator size={18} />
-            IGV
-          </Link>
+          <div className="space-y-1">
+
+            {section.items.map((item) => {
+
+              const active =
+                pathname === item.href ||
+                pathname.startsWith(item.href + "/");
+
+              const Icon = item.icon;
+
+              if (item.disabled) {
+                return (
+                  <div
+                    key={item.name}
+                    className="flex cursor-not-allowed items-center justify-between rounded-xl px-3 py-3 text-slate-400"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon size={18} />
+                      {item.name}
+                    </div>
+
+                    <ChevronRight size={16} />
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`flex items-center justify-between rounded-xl px-3 py-3 transition ${
+                    active
+                      ? "bg-blue-600 text-white shadow"
+                      : "text-slate-600 hover:bg-slate-100"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Icon size={18} />
+                    {item.name}
+                  </div>
+
+                  <ChevronRight size={16} />
+                </Link>
+              );
+            })}
+
+          </div>
+
         </div>
-
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase text-slate-500">
-            SUNAT
-          </p>
-
-          <a className="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-400">
-            <Landmark size={18} />
-            Validar RUC
-          </a>
-        </div>
-
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase text-slate-500">
-            Laboral
-          </p>
-
-          <a className="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-400">
-            <Briefcase size={18} />
-            Quinta Categoría
-          </a>
-        </div>
-
-      </nav>
+      ))}
     </aside>
   );
 }
