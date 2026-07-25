@@ -10,7 +10,6 @@ import ToolCard from "../cards/ToolCard";
 export default function QuickAccess() {
   return (
     <section className="mx-auto mt-14 max-w-7xl px-6">
-
       <h2 className="mb-6 text-2xl font-bold">
         Accesos rápidos
       </h2>
@@ -22,7 +21,6 @@ export default function QuickAccess() {
           description="Calcula IGV incluido o por agregar."
           href="/calculadora-igv"
           icon={Calculator}
-          badge="Popular"
         />
 
         <ToolCard
@@ -33,22 +31,20 @@ export default function QuickAccess() {
         />
 
         <ToolCard
-  title="CTS"
-  description="Calculadora de Compensación por Tiempo de Servicios."
-  href="/cts"
-  icon={Landmark}
-/>
+          title="CTS"
+          description="Calculadora de Compensación por Tiempo de Servicios."
+          href="/cts"
+          icon={Landmark}
+        />
 
         <ToolCard
           title="Gratificaciones"
           description="Calculadora laboral."
-          href="#"
+          href="/gratificaciones"
           icon={Receipt}
-          badge="Próximamente"
         />
 
       </div>
-
     </section>
   );
 }
