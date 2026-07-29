@@ -118,13 +118,17 @@ Total: S/ ${total.toFixed(2)}`
 
       {tasaIGV === -1 && (
         <div className="mt-8">
-          <CalculatorInput
-            label="Tasa personalizada (%)"
-            value={tasaPersonalizada}
-            onChange={setTasaPersonalizada}
-            placeholder="18"
-          />
-        </div>
+  <label className="mb-2 block text-sm font-semibold text-slate-700">
+    Tasa personalizada (%)
+  </label>
+
+  <CalculatorInput
+    value={tasaPersonalizada}
+    onChange={setTasaPersonalizada}
+    placeholder="18"
+    type="number"
+  />
+</div>
       )}
 
       <div className="mt-8">
