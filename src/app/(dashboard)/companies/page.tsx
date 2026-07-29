@@ -85,11 +85,11 @@ export default function CompaniesPage() {
 
         <Dialog open={open} onOpenChange={setOpen}>
 
-  <DialogTrigger asChild>
-    <button className="rounded-xl bg-blue-600 px-5 py-3 text-white hover:bg-blue-700 transition">
-      Nueva Empresa
-    </button>
-  </DialogTrigger>
+  <DialogTrigger
+  className="rounded-xl bg-blue-600 px-5 py-3 text-white hover:bg-blue-700 transition"
+>
+  Nueva Empresa
+</DialogTrigger>
 
   <DialogContent className="max-w-2xl">
 
