@@ -1,0 +1,13 @@
+export default function HerramientasContablesPage() {
+  return (
+    <main className="mx-auto max-w-7xl px-6 py-16">
+      <h1 className="text-3xl font-bold">
+        Herramientas Contables
+      </h1>
+
+      <p className="mt-4 text-slate-600">
+        Esta sección estará disponible próximamente.
+      </p>
+    </main>
+  );
+}
