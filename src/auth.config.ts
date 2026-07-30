@@ -1,7 +1,7 @@
 import Credentials from "next-auth/providers/credentials";
 import type { NextAuthConfig } from "next-auth";
 
-export default {
+const authConfig = {
   providers: [
     Credentials({
       credentials: {
@@ -14,4 +14,8 @@ export default {
   pages: {
     signIn: "/login",
   },
+
+  secret: process.env.AUTH_SECRET,
 } satisfies NextAuthConfig;
+
+export default authConfig;
