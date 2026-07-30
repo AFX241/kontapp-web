@@ -1,10 +1,13 @@
 import NextAuth from "next-auth";
-import Credentials from "next-auth/providers/credentials";
+import authConfig from "./auth.config";
+
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  ...authConfig,
+
   adapter: PrismaAdapter(prisma),
 
   session: {
@@ -12,44 +15,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   },
 
   providers: [
-    Credentials({
-      credentials: {
-        email: {},
-        password: {},
-      },
-
-      async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
-          return null;
-        }
-
-        const user = await prisma.user.findUnique({
-          where: {
-            email: credentials.email as string,
-          },
-        });
-
-        if (!user || !user.password) {
-          return null;
-        }
-
-        const valid = await bcrypt.compare(
-          credentials.password as string,
-          user.password
-        );
-
-        if (!valid) {
-          return null;
-        }
-
-        return user;
-      },
-    }),
+    authConfig.providers![0].clone?.() ??
+    authConfig.providers![0],
   ],
 
-  pages: {
-    signIn: "/login",
-  },
+  callbacks: {},
 
   secret: process.env.AUTH_SECRET,
 });
