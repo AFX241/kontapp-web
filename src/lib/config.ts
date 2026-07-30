@@ -1,10 +1,11 @@
 export const CONFIG = {
   UIT: 5500,
 
+  ASIGNACION_FAMILIAR: 113,
+
   TASAS_IGV: [
     { nombre: "18%", valor: 18 },
     { nombre: "10%", valor: 10 },
-    { nombre: "Exonerado", valor: 0 },
-    { nombre: "Personalizado", valor: -1 },
+    { nombre: "Personalizada", valor: -1 },
   ],
 };

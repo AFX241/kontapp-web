@@ -1,4 +1,4 @@
-import { formatoMoneda } from "../../lib/format";
+import { formatoMoneda } from "@/lib/format";
 
 interface QuintaDetalleProps {
   detalle: {

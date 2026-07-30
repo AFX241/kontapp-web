@@ -79,7 +79,14 @@ export default function PlanillasPage() {
   );
 }
 
-function Benefit({ icon, title }) {
+import { ReactNode } from "react";
+
+interface BenefitProps {
+  icon: ReactNode;
+  title: string;
+}
+
+function Benefit({ icon, title }: BenefitProps) {
   return (
     <div className="rounded-3xl bg-white p-10 shadow-sm">
       <div className="mb-5 text-blue-600">{icon}</div>

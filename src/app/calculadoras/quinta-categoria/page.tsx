@@ -276,22 +276,17 @@ Retención mensual: S/ ${retencion.toFixed(2)}`
       />
 
       <div className="mt-8">
+  <label className="mb-2 block text-sm font-medium text-slate-700">
+    Horas extras / Bonos
+  </label>
 
-        <CalculatorInput
-
-          label="Horas extras / Bonos"
-
-          prefix="S/"
-
-          value={extras}
-
-          onChange={setExtras}
-
-          placeholder="0"
-
-        />
-
-      </div>
+  <CalculatorInput
+    prefix="S/"
+    value={extras}
+    onChange={setExtras}
+    placeholder="0"
+  />
+</div>
 
       <CalculatorActions
 

@@ -146,7 +146,6 @@ S/ ${cts.toFixed(2)}
             label: "Sueldo Básico (S/)",
             element: (
               <CalculatorInput
-                type="number"
                 value={sueldo}
                 onChange={setSueldo}
                 placeholder="Ej. 2500"
@@ -176,8 +175,7 @@ S/ ${cts.toFixed(2)}
             label: "Promedio Horas Extras (S/)",
             element: (
               <CalculatorInput
-                type="number"
-                value={horasExtras}
+                                value={horasExtras}
                 onChange={setHorasExtras}
                 placeholder="0"
               />
@@ -187,8 +185,7 @@ S/ ${cts.toFixed(2)}
             label: "Promedio Comisiones (S/)",
             element: (
               <CalculatorInput
-                type="number"
-                value={comisiones}
+                                value={comisiones}
                 onChange={setComisiones}
                 placeholder="0"
               />
@@ -198,8 +195,7 @@ S/ ${cts.toFixed(2)}
             label: "Gratificación Computable (S/)",
             element: (
               <CalculatorInput
-                type="number"
-                value={gratificacion}
+                                value={gratificacion}
                 onChange={setGratificacion}
                 placeholder="0"
               />
@@ -228,8 +224,7 @@ S/ ${cts.toFixed(2)}
             label: "Meses Computables",
             element: (
               <CalculatorInput
-                type="number"
-                value={meses}
+                                value={meses}
                 onChange={setMeses}
                 placeholder="6"
               />
@@ -239,8 +234,7 @@ S/ ${cts.toFixed(2)}
             label: "Días Computables",
             element: (
               <CalculatorInput
-                type="number"
-                value={dias}
+                                value={dias}
                 onChange={setDias}
                 placeholder="0"
               />
@@ -304,22 +298,10 @@ S/ ${cts.toFixed(2)}
 />
 
       <CalculatorFeatures
-        items={[
-          "Cálculo según la normativa peruana.",
-          "Incluye asignación familiar.",
-          "Permite agregar promedio de horas extras.",
-          "Permite agregar promedio de comisiones.",
-          "Incluye el sexto de gratificación.",
-          "Resultado inmediato y preciso.",
-        ]}
-      />
+              />
 
       <CalculatorCTA
-        title="¿Necesitas ayuda con tu CTS?"
-        description="En KontApp te ayudamos a calcular beneficios laborales, planillas y obligaciones laborales para trabajadores y empresas."
-        buttonText="Solicitar Asesoría"
-        buttonLink="https://wa.me/51960621456"
-      />
+             />
 
     </CalculatorLayout>
 

@@ -123,27 +123,25 @@ Total: S/ ${total.toFixed(2)}`
   </label>
 
   <CalculatorInput
-    value={tasaPersonalizada}
-    onChange={setTasaPersonalizada}
-    placeholder="18"
-    type="number"
-  />
+  value={tasaPersonalizada}
+  onChange={setTasaPersonalizada}
+  placeholder="18"
+/>
 </div>
       )}
 
       <div className="mt-8">
-        <CalculatorInput
-          label={
-            modo === "con"
-              ? "Monto con IGV"
-              : "Monto sin IGV"
-          }
-          prefix="S/"
-          value={monto}
-          onChange={setMonto}
-          placeholder="0.00"
-        />
-      </div>
+  <label className="mb-2 block text-sm font-medium text-slate-700">
+    {modo === "con" ? "Monto con IGV" : "Monto sin IGV"}
+  </label>
+
+  <CalculatorInput
+    prefix="S/"
+    value={monto}
+    onChange={setMonto}
+    placeholder="0.00"
+  />
+</div>
 
       <CalculatorActions
         onCopy={copiar}

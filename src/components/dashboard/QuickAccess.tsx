@@ -15,35 +15,33 @@ export default function QuickAccess() {
       </h2>
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
         <ToolCard
+          icon={Calculator}
           title="Calculadora IGV"
           description="Calcula IGV incluido o por agregar."
-          href="/calculadora-igv"
-          icon={Calculator}
+          href="/calculadoras/calculadora-igv"
         />
 
         <ToolCard
+          icon={Wallet}
           title="Quinta Categoría"
           description="Calcula la retención anual."
-          href="/quinta-categoria"
-          icon={Wallet}
+          href="/calculadoras/quinta-categoria"
         />
 
         <ToolCard
+          icon={Landmark}
           title="CTS"
           description="Calculadora de Compensación por Tiempo de Servicios."
-          href="/calculadoras/cts",
-          icon={Landmark}
+          href="/calculadoras/cts"
         />
 
         <ToolCard
+          icon={Receipt}
           title="Gratificaciones"
           description="Calculadora laboral."
-          href="/gratificaciones"
-          icon={Receipt}
+          href="/calculadoras/gratificaciones"
         />
-
       </div>
     </section>
   );
