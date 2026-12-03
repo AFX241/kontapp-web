@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, BriefcaseBusiness, ShieldCheck, Clock3 } from "lucide-react";
+import { Building2, BriefcaseBusiness, ShieldCheck, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 
 const stats = [
@@ -26,10 +26,10 @@ const stats = [
     color: "bg-amber-50 text-amber-600",
   },
   {
-    icon: Clock3,
-    value: "24h",
-    title: "Respuesta rápida",
-    description: "Atendemos consultas en el menor tiempo posible.",
+    icon: FileText,
+    value: "12",
+    title: "Reportes al año",
+    description: "Estados financieros claros para tomar decisiones a tiempo.",
     color: "bg-violet-50 text-violet-600",
   },
 ];

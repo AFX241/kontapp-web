@@ -3,20 +3,26 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Building2,
   Calculator,
   CheckCircle2,
-  FileSpreadsheet,
+  Clock3,
+  MapPin,
   Phone,
-  Receipt,
   ShieldCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
 const trust = [
-  "+40 años de experiencia",
-  "Atención en todo el Perú",
+  "Diagnóstico sin costo",
   "Respuesta en 24 horas",
+  "Atención en todo el Perú",
+];
+
+const checklist = [
+  "Declaraciones IGV y PDT al día",
+  "Compras y ventas SIRE validadas",
+  "Planillas y PLAME sin observaciones",
+  "Renta anual y obligaciones SUNAT",
 ];
 
 export default function Hero() {
@@ -36,23 +42,24 @@ export default function Hero() {
           </span>
 
           <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            Contabilidad clara y sin complicaciones para tu empresa
+            Tu contabilidad al día con SUNAT,{" "}
+            <span className="text-blue-600">sin complicaciones</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-            Gestionamos tu contabilidad, declaraciones SUNAT, SIRE, planillas
-            y facturación electrónica para que puedas enfocarte en hacer
-            crecer tu negocio.
+            Para PYMES y emprendedores en Perú. Nos encargamos de tus
+            declaraciones, SIRE, planillas y facturación electrónica para que
+            evites multas y te enfoques en vender.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="https://wa.me/51960621456"
+              href="https://wa.me/51960621456?text=Hola,%20quiero%20mi%20diagnóstico%20gratuito."
               target="_blank"
               className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white shadow-sm transition hover:bg-blue-700"
             >
               <Phone size={18} />
-              Solicitar asesoría
+              Agendar diagnóstico gratis
             </Link>
 
             <Link
@@ -60,10 +67,14 @@ export default function Hero() {
               className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
             >
               <Calculator size={18} />
-              Herramientas gratuitas
+              Calculadoras gratuitas
               <ArrowRight size={18} />
             </Link>
           </div>
+
+          <p className="mt-4 text-sm text-slate-500">
+            Sin costo · Sin compromiso · Respuesta en menos de 24 horas
+          </p>
 
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
             {trust.map((item) => (
@@ -78,107 +89,64 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Dashboard de muestra */}
+        {/* Tarjeta de diagnóstico */}
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
           className="lg:justify-self-end"
         >
-          <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/60">
 
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  Resumen del mes
-                </h3>
-                <p className="text-sm text-slate-500">
-                  Dashboard KontApp
-                </p>
-              </div>
-
-              <span className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                En línea
+                Diagnóstico gratuito
               </span>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <DashboardCard
-                icon={<Receipt size={20} />}
-                title="Ventas del mes"
-                value="S/ 85,460"
-                color="bg-blue-50 text-blue-600"
-              />
+            <h2 className="mt-4 text-xl font-bold text-slate-900">
+              ¿Tu empresa está al día con SUNAT?
+            </h2>
 
-              <DashboardCard
-                icon={<FileSpreadsheet size={20} />}
-                title="Compras SIRE"
-                value="1,248 docs"
-                color="bg-emerald-50 text-emerald-600"
-              />
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Revisamos tu situación tributaria y te decimos exactamente qué
+              regularizar antes de que llegue una multa.
+            </p>
 
-              <DashboardCard
-                icon={<Calculator size={20} />}
-                title="IGV estimado"
-                value="S/ 5,302"
-                color="bg-amber-50 text-amber-600"
-              />
+            <ul className="mt-5 space-y-3">
+              {checklist.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <CheckCircle2
+                    size={18}
+                    className="mt-0.5 shrink-0 text-emerald-500"
+                  />
+                  <span className="text-sm text-slate-700">{item}</span>
+                </li>
+              ))}
+            </ul>
 
-              <DashboardCard
-                icon={<Building2 size={20} />}
-                title="Empresas activas"
-                value="55"
-                color="bg-violet-50 text-violet-600"
-              />
+            <div className="mt-5 flex items-center gap-2.5 rounded-xl bg-slate-50 p-3.5 text-sm text-slate-600">
+              <Clock3 size={16} className="shrink-0 text-slate-400" />
+              Revisión en menos de 24 horas, sin costo y sin compromiso.
             </div>
 
-            <div className="mt-6 rounded-xl bg-slate-50 p-4">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium text-slate-600">
-                  Estado del sistema
-                </span>
-                <span className="font-semibold text-emerald-600">
-                  Sincronizado
-                </span>
-              </div>
+            <Link
+              href="https://wa.me/51960621456?text=Hola,%20quiero%20mi%20diagnóstico%20gratuito."
+              target="_blank"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 font-semibold text-white transition hover:bg-emerald-700"
+            >
+              <Phone size={18} />
+              Agendar por WhatsApp
+            </Link>
 
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200">
-                <div className="h-full w-full rounded-full bg-emerald-500" />
-              </div>
-            </div>
-
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+              <MapPin size={14} />
+              Atendemos empresas de todo el Perú
+            </p>
           </div>
         </motion.div>
       </div>
     </section>
-  );
-}
-
-function DashboardCard({
-  icon,
-  title,
-  value,
-  color,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  value: string;
-  color: string;
-}) {
-  return (
-    <div className="rounded-xl border border-slate-100 bg-white p-4">
-      <div className={`inline-flex rounded-lg p-2.5 ${color}`}>
-        {icon}
-      </div>
-
-      <p className="mt-3 text-xs font-medium text-slate-500">
-        {title}
-      </p>
-
-      <p className="text-lg font-bold text-slate-900">
-        {value}
-      </p>
-    </div>
   );
 }

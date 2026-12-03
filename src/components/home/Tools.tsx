@@ -9,7 +9,6 @@ import {
   Wallet,
   Receipt,
   Landmark,
-  Clock3,
   Briefcase,
 } from "lucide-react";
 
@@ -156,19 +155,20 @@ export default function Tools() {
           })}
         </div>
 
-        <div className="mt-14 rounded-2xl bg-blue-600 p-10 text-center text-white">
-          <Clock3 className="mx-auto mb-4 text-blue-200" size={40} />
-
-          <h3 className="text-2xl font-bold">
-            Muy pronto
-          </h3>
-
-          <p className="mx-auto mt-3 max-w-3xl leading-7 text-blue-100">
-            Estamos desarrollando nuevas herramientas como Liquidación,
-            Vacaciones, AFP, Horas Extras, Utilidades, Detracciones,
-            Retenciones, Percepciones, Conversor XML a Excel y Procesador
-            SIRE.
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-center sm:flex-row sm:text-left">
+          <p className="text-sm text-slate-600">
+            ¿Necesitas otra calculadora o una herramienta para tu rubro?
+            La desarrollamos contigo.
           </p>
+
+          <Link
+            href="https://wa.me/51960621456?text=Hola,%20necesito%20una%20calculadora%20para%20mi%20empresa."
+            target="_blank"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+          >
+            Pedir por WhatsApp
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </section>
