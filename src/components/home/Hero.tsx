@@ -5,8 +5,6 @@ import {
   ArrowRight,
   Calculator,
   CheckCircle2,
-  Clock3,
-  MapPin,
   Phone,
   ShieldCheck,
 } from "lucide-react";
@@ -16,13 +14,6 @@ const trust = [
   "Diagnóstico sin costo",
   "Respuesta en 24 horas",
   "Atención en todo el Perú",
-];
-
-const checklist = [
-  "Declaraciones IGV y PDT al día",
-  "Compras y ventas SIRE validadas",
-  "Planillas y PLAME sin observaciones",
-  "Renta anual y obligaciones SUNAT",
 ];
 
 export default function Hero() {
@@ -89,60 +80,39 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Tarjeta de diagnóstico */}
+        {/* Card bait */}
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
           className="lg:justify-self-end"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/60">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/60">
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Diagnóstico gratuito
-              </span>
-            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              Diagnóstico gratuito
+            </span>
 
-            <h2 className="mt-4 text-xl font-bold text-slate-900">
-              ¿Tu empresa está al día con SUNAT?
+            <h2 className="mt-4 text-2xl font-bold leading-snug text-slate-900">
+              ¿Sabes si tu empresa está expuesta a una multa de SUNAT?
             </h2>
 
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Revisamos tu situación tributaria y te decimos exactamente qué
-              regularizar antes de que llegue una multa.
+              Lo revisamos y te decimos qué regularizar. En 24 horas.
             </p>
-
-            <ul className="mt-5 space-y-3">
-              {checklist.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={18}
-                    className="mt-0.5 shrink-0 text-emerald-500"
-                  />
-                  <span className="text-sm text-slate-700">{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-5 flex items-center gap-2.5 rounded-xl bg-slate-50 p-3.5 text-sm text-slate-600">
-              <Clock3 size={16} className="shrink-0 text-slate-400" />
-              Revisión en menos de 24 horas, sin costo y sin compromiso.
-            </div>
 
             <Link
               href="https://wa.me/51960621456?text=Hola,%20quiero%20mi%20diagnóstico%20gratuito."
               target="_blank"
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 font-semibold text-white transition hover:bg-emerald-700"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 font-semibold text-white transition hover:bg-emerald-700"
             >
               <Phone size={18} />
-              Agendar por WhatsApp
+              Comenzar mi diagnóstico
             </Link>
 
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-              <MapPin size={14} />
-              Atendemos empresas de todo el Perú
+            <p className="mt-3 text-center text-xs text-slate-500">
+              Sin costo · Sin compromiso
             </p>
           </div>
         </motion.div>
