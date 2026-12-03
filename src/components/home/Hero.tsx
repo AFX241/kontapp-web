@@ -28,7 +28,7 @@ const checklist = [
 export default function Hero() {
   return (
     <section className="border-b border-slate-100 bg-white">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-16 pt-10 lg:grid-cols-2 lg:items-start lg:gap-12 lg:pb-20 lg:pt-12">
 
         {/* Texto */}
         <motion.div
