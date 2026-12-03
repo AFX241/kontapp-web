@@ -181,7 +181,7 @@ export default function Navbar() {
 
               <Link
                 href="/login"
-                className="rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:scale-105"
+                className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:scale-105"
               >
                 <div className="flex items-center gap-2">
 

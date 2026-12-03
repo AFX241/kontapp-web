@@ -12,7 +12,7 @@ export default function ContactoPage() {
 
       {/* HERO */}
 
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="bg-slate-900 py-28">
 
         <div className="mx-auto max-w-7xl px-6 text-center">
 
@@ -152,7 +152,7 @@ export default function ContactoPage() {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 py-4 font-bold text-white transition hover:opacity-90"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-4 font-bold text-white transition hover:opacity-90"
               >
                 <Send size={20} />
 

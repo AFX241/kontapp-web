@@ -16,7 +16,7 @@ export default function CalculatorHero({
   icon: Icon,
 }: Props) {
   return (
-    <div className="mb-10 rounded-3xl bg-gradient-to-r from-blue-600 to-cyan-500 p-8 text-white shadow-xl">
+    <div className="mb-10 rounded-3xl bg-blue-600 p-8 text-white shadow-xl">
 
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
 

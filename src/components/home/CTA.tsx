@@ -26,7 +26,7 @@ export default function CTA() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="overflow-hidden rounded-[32px] bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700"
+          className="overflow-hidden rounded-[32px] bg-blue-600"
         >
 
           <div className="grid gap-12 p-10 lg:grid-cols-2 lg:p-16">

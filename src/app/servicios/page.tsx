@@ -66,7 +66,7 @@ export default function ServiciosPage() {
   return (
     <main>
       {/* HERO */}
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="bg-slate-900 py-28">
         <div className="mx-auto max-w-7xl px-6">
           <span className="rounded-full bg-blue-500/20 px-4 py-2 text-sm font-semibold text-cyan-300">
             Servicios Profesionales
@@ -163,7 +163,7 @@ export default function ServiciosPage() {
 
       {/* CTA */}
       <section className="py-28">
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-gradient-to-r from-blue-600 to-cyan-500 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
           <h2 className="text-5xl font-black">
             ¿Necesitas un contador?
           </h2>

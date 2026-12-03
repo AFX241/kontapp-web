@@ -15,13 +15,7 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900">
-
-      {/* Luces de fondo */}
-
-      <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl" />
-
-      <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
+    <section className="relative overflow-hidden bg-slate-900">
 
       <div className="mx-auto flex max-w-7xl flex-col items-center px-6 pt-10 pb-24 lg:flex-row">
 

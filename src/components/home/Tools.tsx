@@ -146,7 +146,7 @@ export default function Tools() {
           })}
         </div>
 
-        <div className="mt-16 rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 p-12 text-center text-white">
+        <div className="mt-16 rounded-3xl bg-blue-600 p-12 text-center text-white">
           <Clock3 className="mx-auto mb-5" size={48} />
 
           <h3 className="text-3xl font-bold">

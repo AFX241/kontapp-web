@@ -10,10 +10,7 @@ export default function Hero({
   onSearchChange,
 }: HeroProps) {
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 px-8 py-16 text-white shadow-xl">
-
-      <div className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-      <div className="absolute -left-24 bottom-0 h-56 w-56 rounded-full bg-cyan-300/10 blur-3xl" />
+    <section className="relative overflow-hidden rounded-3xl bg-blue-600 px-8 py-16 text-white shadow-xl">
 
       <div className="relative grid items-center gap-10 lg:grid-cols-2">
 

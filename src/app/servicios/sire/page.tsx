@@ -17,7 +17,7 @@ export default function SirePage() {
 
       {/* HERO */}
 
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="bg-slate-900 py-28">
 
         <div className="mx-auto max-w-7xl px-6">
 
@@ -195,7 +195,7 @@ export default function SirePage() {
 
       <section className="pb-28">
 
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-gradient-to-r from-blue-600 to-cyan-500 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
 
           <h2 className="text-5xl font-black">
             Simplifica tu gestión del SIRE

@@ -13,7 +13,7 @@ export default function DeclaracionesPage() {
     <main>
       {/* HERO */}
 
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="bg-slate-900 py-28">
         <div className="mx-auto max-w-7xl px-6">
 
           <div className="flex items-center gap-5">
@@ -116,7 +116,7 @@ export default function DeclaracionesPage() {
 
       <section className="py-28">
 
-        <div className="mx-auto max-w-5xl rounded-[36px] bg-gradient-to-r from-blue-600 to-cyan-500 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[36px] bg-blue-600 p-14 text-center text-white">
 
           <h2 className="text-5xl font-black">
             Deja tus declaraciones en manos expertas

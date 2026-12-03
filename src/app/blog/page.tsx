@@ -64,7 +64,7 @@ export default function BlogPage() {
 
       {/* HERO */}
 
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="bg-slate-900 py-28">
 
         <div className="mx-auto max-w-7xl px-6 text-center">
 
@@ -89,7 +89,7 @@ export default function BlogPage() {
 
       <section className="mx-auto max-w-7xl px-6 py-20">
 
-        <div className="overflow-hidden rounded-[36px] bg-gradient-to-r from-blue-600 to-cyan-500 p-12 text-white">
+        <div className="overflow-hidden rounded-[36px] bg-blue-600 p-12 text-white">
 
           <span className="rounded-full bg-white/20 px-4 py-2 text-sm font-semibold">
             Artículo Destacado

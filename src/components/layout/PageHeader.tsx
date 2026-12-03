@@ -12,7 +12,7 @@ export default function PageHeader({
   icon: Icon,
 }: PageHeaderProps) {
   return (
-    <div className="mb-10 overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-white shadow-xl">
+    <div className="mb-10 overflow-hidden rounded-3xl bg-blue-600 p-8 text-white shadow-xl">
 
       <div className="flex items-center gap-5">
 
