@@ -12,19 +12,19 @@ export default function ContactoPage() {
 
       {/* HERO */}
 
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="border-b border-slate-200 bg-slate-50 py-20">
 
         <div className="mx-auto max-w-7xl px-6 text-center">
 
-          <span className="rounded-full bg-cyan-500/20 px-4 py-2 text-sm font-semibold text-cyan-300">
+          <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
             Estamos para ayudarte
           </span>
 
-          <h1 className="mt-8 text-6xl font-black text-white">
+          <h1 className="mt-8 text-6xl font-black text-slate-900">
             Contáctanos
           </h1>
 
-          <p className="mx-auto mt-8 max-w-3xl text-xl leading-9 text-slate-300">
+          <p className="mx-auto mt-8 max-w-3xl text-xl leading-9 text-slate-600">
             ¿Necesitas asesoría contable, tributaria o laboral?
             Nuestro equipo está listo para ayudarte.
           </p>
@@ -152,7 +152,7 @@ export default function ContactoPage() {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 py-4 font-bold text-white transition hover:opacity-90"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-4 font-bold text-white transition hover:opacity-90"
               >
                 <Send size={20} />
 

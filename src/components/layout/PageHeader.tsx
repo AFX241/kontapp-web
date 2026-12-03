@@ -12,21 +12,21 @@ export default function PageHeader({
   icon: Icon,
 }: PageHeaderProps) {
   return (
-    <div className="mb-10 overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-white shadow-xl">
+    <div className="mb-10 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
 
       <div className="flex items-center gap-5">
 
-        <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/15 backdrop-blur">
-          <Icon size={40} />
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+          <Icon size={32} />
         </div>
 
         <div>
 
-          <h1 className="text-4xl font-bold">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
             {title}
           </h1>
 
-          <p className="mt-2 text-blue-100">
+          <p className="mt-1.5 text-slate-600">
             {description}
           </p>
 

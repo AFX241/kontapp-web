@@ -1,6 +1,6 @@
 export default function CalculatorCTA() {
   return (
-    <div className="mt-12 rounded-3xl bg-gradient-to-r from-blue-700 to-cyan-600 p-8 text-white shadow-xl">
+    <div className="mt-12 rounded-3xl bg-blue-600 p-8 text-white shadow-xl">
 
       <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
 

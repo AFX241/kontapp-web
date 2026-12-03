@@ -9,7 +9,6 @@ import {
   Wallet,
   Receipt,
   Landmark,
-  Clock3,
   Briefcase,
 } from "lucide-react";
 
@@ -66,62 +65,71 @@ const calculators = [
   },
 ];
 
+function badgeClasses(badge: string) {
+  if (badge === "Gratis") return "bg-emerald-100 text-emerald-700";
+  if (badge === "Próximamente") return "bg-slate-200 text-slate-600";
+  return "bg-blue-100 text-blue-700";
+}
+
 export default function Tools() {
   return (
-    <section className="bg-white py-24">
+    <section className="bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-16 text-center">
-          <span className="rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
+
+        <div className="mb-14 text-center">
+          <span className="rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
             Herramientas Gratuitas
           </span>
 
-          <h2 className="mt-6 text-4xl font-bold text-slate-900">
-            Calculadoras Contables
+          <h2 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Calculadoras contables
           </h2>
 
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-            Utiliza nuestras herramientas gratuitas para realizar cálculos
-            contables, laborales y tributarios en pocos segundos.
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-600">
+            Realiza cálculos contables, laborales y tributarios en pocos
+            segundos, sin registrarte.
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {calculators.map((tool, index) => {
             const Icon = tool.icon;
 
             const cardClasses = tool.available
-              ? "group rounded-3xl border border-slate-200 bg-slate-50 p-8 transition hover:-translate-y-2 hover:border-blue-600 hover:bg-white hover:shadow-xl"
-              : "rounded-3xl border border-slate-200 bg-slate-100 p-8 opacity-70";
+              ? "group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
+              : "flex h-full flex-col rounded-2xl border border-slate-200 bg-slate-100 p-7 opacity-75";
 
             const CardContent = (
               <>
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="rounded-2xl bg-blue-100 p-4 text-blue-600">
-                    <Icon size={30} />
+                <div className="mb-5 flex items-center justify-between">
+                  <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
+                    <Icon size={26} />
                   </div>
 
-                  <span className="rounded-full bg-blue-600 px-3 py-1 text-xs font-bold text-white">
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${badgeClasses(tool.badge)}`}
+                  >
                     {tool.badge}
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-bold text-slate-900">
+                <h3 className="text-xl font-bold text-slate-900">
                   {tool.title}
                 </h3>
 
-                <p className="mt-5 leading-8 text-slate-600">
+                <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
                   {tool.description}
                 </p>
 
                 {tool.available ? (
-                  <div className="mt-8 inline-flex items-center gap-2 font-semibold text-blue-600 transition-all group-hover:gap-4">
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition-all group-hover:gap-3">
                     Abrir herramienta
-                    <ArrowRight size={18} />
-                  </div>
+                    <ArrowRight size={16} />
+                  </span>
                 ) : (
-                  <div className="mt-8 inline-flex items-center gap-2 font-semibold text-slate-400">
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-400">
                     Próximamente
-                  </div>
+                  </span>
                 )}
               </>
             );
@@ -129,10 +137,11 @@ export default function Tools() {
             return (
               <motion.div
                 key={tool.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
+                transition={{ delay: index * 0.06 }}
+                className="h-full"
               >
                 {tool.available ? (
                   <Link href={tool.href} className={cardClasses}>
@@ -146,19 +155,20 @@ export default function Tools() {
           })}
         </div>
 
-        <div className="mt-16 rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 p-12 text-center text-white">
-          <Clock3 className="mx-auto mb-5" size={48} />
-
-          <h3 className="text-3xl font-bold">
-            Muy pronto
-          </h3>
-
-          <p className="mx-auto mt-5 max-w-3xl text-lg text-blue-100">
-            Estamos desarrollando nuevas herramientas como Liquidación,
-            Vacaciones, AFP, Horas Extras, Utilidades, Detracciones,
-            Retenciones, Percepciones, Conversor XML a Excel y Procesador
-            SIRE.
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-center sm:flex-row sm:text-left">
+          <p className="text-sm text-slate-600">
+            ¿Necesitas otra calculadora o una herramienta para tu rubro?
+            La desarrollamos contigo.
           </p>
+
+          <Link
+            href="https://wa.me/51960621456?text=Hola,%20necesito%20una%20calculadora%20para%20mi%20empresa."
+            target="_blank"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+          >
+            Pedir por WhatsApp
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </section>

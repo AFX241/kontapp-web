@@ -23,20 +23,20 @@ export default function ConstitucionEmpresasPage() {
   return (
     <main>
 
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="border-b border-slate-200 bg-slate-50 py-20">
 
         <div className="mx-auto max-w-7xl px-6">
 
           <Building2
-            className="text-cyan-300"
+            className="text-blue-600"
             size={58}
           />
 
-          <h1 className="mt-8 text-6xl font-black text-white">
+          <h1 className="mt-8 text-6xl font-black text-slate-900">
             Constitución de Empresas
           </h1>
 
-          <p className="mt-8 max-w-3xl text-xl leading-9 text-slate-300">
+          <p className="mt-8 max-w-3xl text-xl leading-9 text-slate-600">
             Te acompañamos desde la idea de negocio hasta que tu empresa
             quede formalmente constituida.
           </p>
@@ -100,7 +100,7 @@ export default function ConstitucionEmpresasPage() {
 
       <section className="py-24">
 
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-gradient-to-r from-blue-600 to-cyan-500 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
 
           <h2 className="text-5xl font-black">
             Formaliza tu negocio

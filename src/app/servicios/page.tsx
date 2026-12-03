@@ -66,17 +66,17 @@ export default function ServiciosPage() {
   return (
     <main>
       {/* HERO */}
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="border-b border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <span className="rounded-full bg-blue-500/20 px-4 py-2 text-sm font-semibold text-cyan-300">
+          <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
             Servicios Profesionales
           </span>
 
-          <h1 className="mt-8 max-w-3xl text-6xl font-black text-white">
+          <h1 className="mt-8 max-w-3xl text-6xl font-black text-slate-900">
             Soluciones contables para empresas que quieren crecer.
           </h1>
 
-          <p className="mt-8 max-w-2xl text-xl leading-9 text-slate-300">
+          <p className="mt-8 max-w-2xl text-xl leading-9 text-slate-600">
             Ayudamos a empresas de todo el Perú a cumplir con SUNAT,
             automatizar procesos y mantener una contabilidad confiable.
           </p>
@@ -118,7 +118,7 @@ export default function ServiciosPage() {
 
                 <Link
                   href={service.href}
-                  className="mt-8 inline-flex items-center gap-2 font-semibold text-blue-600 hover:text-cyan-600"
+                  className="mt-8 inline-flex items-center gap-2 font-semibold text-blue-600 hover:text-blue-700"
                 >
                   Más información
                   <ArrowRight size={18} />
@@ -163,7 +163,7 @@ export default function ServiciosPage() {
 
       {/* CTA */}
       <section className="py-28">
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-gradient-to-r from-blue-600 to-cyan-500 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
           <h2 className="text-5xl font-black">
             ¿Necesitas un contador?
           </h2>

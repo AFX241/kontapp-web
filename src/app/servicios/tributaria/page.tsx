@@ -25,20 +25,20 @@ export default function AsesoriaTributariaPage() {
     <main>
       {/* HERO */}
 
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 py-28">
+      <section className="border-b border-slate-200 bg-slate-50 py-20">
 
         <div className="mx-auto max-w-7xl px-6">
 
           <Scale
             size={58}
-            className="text-cyan-300"
+            className="text-blue-600"
           />
 
-          <h1 className="mt-8 text-6xl font-black text-white">
+          <h1 className="mt-8 text-6xl font-black text-slate-900">
             Asesoría Tributaria
           </h1>
 
-          <p className="mt-8 max-w-3xl text-xl leading-9 text-slate-300">
+          <p className="mt-8 max-w-3xl text-xl leading-9 text-slate-600">
             Brindamos asesoría especializada para que tu empresa cumpla con
             la normativa tributaria y optimice su carga fiscal.
           </p>
@@ -114,7 +114,7 @@ export default function AsesoriaTributariaPage() {
 
       <section className="py-28">
 
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-gradient-to-r from-blue-600 to-cyan-500 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
 
           <h2 className="text-5xl font-black">
             Protege tu empresa frente a SUNAT

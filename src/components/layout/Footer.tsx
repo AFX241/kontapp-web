@@ -1,118 +1,136 @@
 import Link from "next/link";
+import Image from "next/image";
+import { Mail, Phone, MapPin } from "lucide-react";
+
+const companyLinks = [
+  { href: "/", label: "Inicio" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/calculadoras", label: "Calculadoras" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contacto", label: "Contacto" },
+];
+
+const toolLinks = [
+  { href: "/calculadoras/calculadora-igv", label: "IGV" },
+  { href: "/calculadoras/quinta-categoria", label: "Quinta Categoría" },
+  { href: "/calculadoras/cts", label: "CTS" },
+  { href: "/gratificaciones", label: "Gratificaciones" },
+];
 
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-12">
+      <div className="mx-auto max-w-7xl px-6 py-14">
 
-        <div className="grid gap-10 md:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
 
+          {/* Marca */}
           <div>
-            <h3 className="text-xl font-bold text-blue-600">
-              KontApp
-            </h3>
+            <Link href="/" className="flex items-center gap-3">
+              <Image
+                src="/log.png"
+                alt="KontApp"
+                width={40}
+                height={40}
+                className="h-10 w-10 object-contain"
+              />
+              <span className="text-lg font-bold text-slate-900">
+                KontApp
+              </span>
+            </Link>
 
             <p className="mt-4 text-sm leading-6 text-slate-600">
-              Plataforma contable para empresas y emprendedores.
+              Plataforma contable para empresas y emprendedores. Cumplimiento
+              SUNAT, planillas y herramientas digitales.
             </p>
           </div>
 
+          {/* Empresa */}
           <div>
-  <h3 className="text-lg font-semibold text-slate-900">
-    Empresa
-  </h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900">
+              Empresa
+            </h3>
 
-  <ul className="mt-4 space-y-2 text-sm text-slate-600">
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {companyLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-slate-600 transition hover:text-blue-600"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-    <li>
-      <Link href="/" className="hover:text-blue-600 transition">
-        Inicio
-      </Link>
-    </li>
-
-    <li>
-      <Link href="/servicios" className="hover:text-blue-600 transition">
-        Servicios
-      </Link>
-    </li>
-
-    <li>
-      <Link href="/contacto" className="hover:text-blue-600 transition">
-        Contacto
-      </Link>
-    </li>
-
-    <li>
-      <Link href="/blog" className="hover:text-blue-600 transition">
-        Blog
-      </Link>
-    </li>
-
-  </ul>
-</div>
-
+          {/* Herramientas */}
           <div>
-  <h3 className="text-lg font-semibold text-slate-900">
-    Herramientas
-  </h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900">
+              Herramientas
+            </h3>
 
-  <ul className="mt-4 space-y-2 text-sm text-slate-600">
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {toolLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-slate-600 transition hover:text-blue-600"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-    <li>
-      <Link
-        href="/calculadoras/calculadora-igv"
-        className="hover:text-blue-600 transition"
-      >
-        IGV
-      </Link>
-    </li>
-
-    <li>
-      <Link
-        href="/calculadoras/quinta-categoria"
-        className="hover:text-blue-600 transition"
-      >
-        Quinta Categoría
-      </Link>
-    </li>
-
-    <li>
-      <Link
-        href="/calculadoras/cts"
-        className="hover:text-blue-600 transition"
-      >
-        CTS
-      </Link>
-    </li>
-
-    <li>
-      <Link
-        href="/gratificaciones"
-        className="hover:text-blue-600 transition"
-      >
-        Gratificaciones
-      </Link>
-    </li>
-
-  </ul>
-</div>
-
+          {/* Contacto */}
           <div>
-            <h4 className="font-semibold">Contacto</h4>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900">
+              Contacto
+            </h3>
 
-            <a
-  href="mailto:contacto@kontapp.pe"
-  className="text-sm text-slate-600 hover:text-blue-600 transition"
->
-  contacto@kontapp.pe
-</a>
+            <ul className="mt-4 space-y-3 text-sm text-slate-600">
+              <li>
+                <a
+                  href="mailto:contacto@kontapp.pe"
+                  className="flex items-center gap-2.5 transition hover:text-blue-600"
+                >
+                  <Mail size={16} className="text-slate-400" />
+                  contacto@kontapp.pe
+                </a>
+              </li>
 
+              <li>
+                <a
+                  href="tel:+51960621456"
+                  className="flex items-center gap-2.5 transition hover:text-blue-600"
+                >
+                  <Phone size={16} className="text-slate-400" />
+                  +51 960 621 456
+                </a>
+              </li>
+
+              <li className="flex items-center gap-2.5">
+                <MapPin size={16} className="text-slate-400" />
+                Lima, Perú
+              </li>
+            </ul>
           </div>
 
         </div>
 
-        <div className="mt-10 border-t pt-6 text-center text-sm text-slate-500">
-          © {new Date().getFullYear()} KontApp. Todos los derechos reservados.
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} KontApp. Todos los derechos
+            reservados.
+          </p>
+
+          <span className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            Atención en línea
+          </span>
         </div>
 
       </div>
