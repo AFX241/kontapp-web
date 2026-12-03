@@ -4,208 +4,154 @@ import Link from "next/link";
 import {
   ArrowRight,
   Building2,
- Calculator,
- CheckCircle2,
- FileSpreadsheet,
- Phone,
- Receipt,
- ShieldCheck,
+  Calculator,
+  CheckCircle2,
+  FileSpreadsheet,
+  Phone,
+  Receipt,
+  ShieldCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
+const trust = [
+  "+40 años de experiencia",
+  "Atención en todo el Perú",
+  "Respuesta en 24 horas",
+];
+
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-slate-900">
+    <section className="border-b border-slate-100 bg-white">
+      <div className="mx-auto grid max-w-7xl gap-14 px-6 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
 
-      <div className="mx-auto flex max-w-7xl flex-col items-center px-6 pt-10 pb-24 lg:flex-row">
-
-        {/* ================= TEXTO ================= */}
-
+        {/* Texto */}
         <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: .7 }}
-          className="flex-1"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
         >
-
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-blue-200 backdrop-blur">
-
+          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
             <ShieldCheck size={16} />
-
-            Especialistas en SUNAT • SIRE • Facturación Electrónica
-
+            Especialistas en SUNAT · SIRE · Facturación electrónica
           </span>
 
-          <h1 className="mt-8 text-5xl font-extrabold leading-tight text-white lg:text-6xl">
-
-            Contabilidad inteligente
-
-            <br />
-
-            para empresas
-
-            <span className="text-cyan-300">
-              {" "}que quieren crecer.
-            </span>
-
+          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            Contabilidad clara y sin complicaciones para tu empresa
           </h1>
 
-          <p className="mt-7 max-w-xl text-lg leading-8 text-blue-100">
-
-            Gestionamos tu contabilidad, declaraciones SUNAT,
-            SIRE, planillas, estados financieros y facturación
-            electrónica para que puedas enfocarte en hacer crecer
-            tu negocio.
-
+          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+            Gestionamos tu contabilidad, declaraciones SUNAT, SIRE, planillas
+            y facturación electrónica para que puedas enfocarte en hacer
+            crecer tu negocio.
           </p>
 
-          {/* BOTONES */}
-
-          <div className="mt-10 flex flex-wrap gap-4">
-
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="https://wa.me/51960621456"
               target="_blank"
-              className="flex items-center gap-2 rounded-xl bg-cyan-400 px-7 py-4 font-semibold text-slate-900 transition hover:scale-105"
+              className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white shadow-sm transition hover:bg-blue-700"
             >
-              <Phone size={20} />
+              <Phone size={18} />
               Solicitar asesoría
             </Link>
 
             <Link
               href="/calculadoras"
-              className="flex items-center gap-2 rounded-xl border border-white/20 px-7 py-4 text-white transition hover:bg-white/10"
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
             >
-              <Calculator size={20} />
+              <Calculator size={18} />
               Herramientas gratuitas
               <ArrowRight size={18} />
             </Link>
-
           </div>
 
-          {/* BADGES */}
-
-          <div className="mt-10 flex flex-wrap gap-3">
-
-            <Badge text="+40 años de experiencia" />
-
-            <Badge text="Especialistas SUNAT" />
-
-            <Badge text="Atención en todo el Perú" />
-
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+            {trust.map((item) => (
+              <span
+                key={item}
+                className="flex items-center gap-2 text-sm text-slate-600"
+              >
+                <CheckCircle2 size={18} className="text-emerald-500" />
+                {item}
+              </span>
+            ))}
           </div>
-
         </motion.div>
 
-        {/* ================= DASHBOARD ================= */}
-
+        {/* Dashboard de muestra */}
         <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: .8 }}
-          className="mt-20 flex flex-1 justify-center lg:mt-0"
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="lg:justify-self-end"
         >
+          <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60">
 
-          <div className="w-full max-w-xl rounded-3xl border border-white/10 bg-white/95 p-8 shadow-[0_30px_80px_rgba(0,0,0,.35)] backdrop-blur">
-
-            {/* Header */}
-
-            <div className="mb-8 flex items-center justify-between">
-
+            <div className="mb-6 flex items-center justify-between">
               <div>
-
-                <h3 className="text-xl font-bold text-slate-800">
-                  Dashboard KontApp
+                <h3 className="text-lg font-bold text-slate-900">
+                  Resumen del mes
                 </h3>
-
                 <p className="text-sm text-slate-500">
-                  Resumen financiero
+                  Dashboard KontApp
                 </p>
-
               </div>
 
-              <span className="rounded-full bg-green-100 px-4 py-2 text-xs font-bold text-green-700">
-
-                ● ONLINE
-
+              <span className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                En línea
               </span>
-
             </div>
 
-            {/* KPI */}
-
-            <div className="grid gap-4">
-
+            <div className="grid gap-4 sm:grid-cols-2">
               <DashboardCard
-                icon={<Receipt size={22} />}
+                icon={<Receipt size={20} />}
                 title="Ventas del mes"
                 value="S/ 85,460"
-                color="bg-blue-50"
+                color="bg-blue-50 text-blue-600"
               />
 
               <DashboardCard
-                icon={<FileSpreadsheet size={22} />}
+                icon={<FileSpreadsheet size={20} />}
                 title="Compras SIRE"
-                value="1,248 documentos"
-                color="bg-green-50"
+                value="1,248 docs"
+                color="bg-emerald-50 text-emerald-600"
               />
 
               <DashboardCard
-                icon={<Calculator size={22} />}
+                icon={<Calculator size={20} />}
                 title="IGV estimado"
                 value="S/ 5,302"
-                color="bg-yellow-50"
+                color="bg-amber-50 text-amber-600"
               />
 
               <DashboardCard
-                icon={<Building2 size={22} />}
+                icon={<Building2 size={20} />}
                 title="Empresas activas"
                 value="55"
-                color="bg-purple-50"
+                color="bg-violet-50 text-violet-600"
               />
-
             </div>
 
-            {/* Estado */}
-
-            <div className="mt-8 rounded-2xl bg-slate-100 p-5">
-
-              <div className="flex items-center justify-between">
-
+            <div className="mt-6 rounded-xl bg-slate-50 p-4">
+              <div className="flex items-center justify-between text-sm">
                 <span className="font-medium text-slate-600">
                   Estado del sistema
                 </span>
-
-                <span className="font-bold text-green-600">
+                <span className="font-semibold text-emerald-600">
                   Sincronizado
                 </span>
-
               </div>
 
-              <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-300">
-
-                <div className="h-full w-full rounded-full bg-green-500"></div>
-
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200">
+                <div className="h-full w-full rounded-full bg-emerald-500" />
               </div>
-
             </div>
 
           </div>
-
         </motion.div>
-
       </div>
-
     </section>
-  );
-}
-
-function Badge({ text }: { text: string }) {
-  return (
-    <div className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm text-white backdrop-blur">
-      <CheckCircle2 size={16} className="text-green-400" />
-      {text}
-    </div>
   );
 }
 
@@ -221,28 +167,18 @@ function DashboardCard({
   color: string;
 }) {
   return (
-    <div
-      className={`flex items-center justify-between rounded-2xl ${color} p-5 transition hover:scale-[1.02]`}
-    >
-      <div className="flex items-center gap-4">
-
-        <div className="rounded-xl bg-white p-3 shadow">
-          {icon}
-        </div>
-
-        <div>
-
-          <p className="text-sm text-slate-500">
-            {title}
-          </p>
-
-          <h3 className="text-xl font-bold text-slate-900">
-            {value}
-          </h3>
-
-        </div>
-
+    <div className="rounded-xl border border-slate-100 bg-white p-4">
+      <div className={`inline-flex rounded-lg p-2.5 ${color}`}>
+        {icon}
       </div>
+
+      <p className="mt-3 text-xs font-medium text-slate-500">
+        {title}
+      </p>
+
+      <p className="text-lg font-bold text-slate-900">
+        {value}
+      </p>
     </div>
   );
 }

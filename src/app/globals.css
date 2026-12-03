@@ -69,7 +69,7 @@
   --primary: #2563eb;
   --primary-light: #3b82f6;
   --primary-foreground: #ffffff;
-  --secondary: #06b6d4;
+  --secondary: #10b981;
   --secondary-foreground: #0f172a;
 
   /* Superficies sutiles */
@@ -79,7 +79,7 @@
   --accent-foreground: #0f172a;
 
   /* Feedback */
-  --success: #16a34a;
+  --success: #10b981;
   --warning: #f59e0b;
   --danger: #dc2626;
   --destructive: #dc2626;
@@ -118,7 +118,7 @@
 
   --primary: #3b82f6;
   --primary-foreground: #ffffff;
-  --secondary: #06b6d4;
+  --secondary: #10b981;
   --secondary-foreground: #0f172a;
 
   --muted: #1e293b;

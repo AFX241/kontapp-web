@@ -17,32 +17,32 @@ export default function SirePage() {
 
       {/* HERO */}
 
-      <section className="bg-slate-900 py-28">
+      <section className="border-b border-slate-200 bg-slate-50 py-20">
 
         <div className="mx-auto max-w-7xl px-6">
 
-          <span className="rounded-full bg-cyan-500/20 px-4 py-2 text-sm font-semibold text-cyan-300">
+          <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
             Especialistas en SUNAT
           </span>
 
           <div className="mt-8 flex items-center gap-5">
 
-            <div className="rounded-3xl bg-white/10 p-5 backdrop-blur">
+            <div className="rounded-3xl bg-blue-50 p-5">
 
               <FileSpreadsheet
-                className="text-cyan-300"
+                className="text-blue-600"
                 size={50}
               />
 
             </div>
 
-            <h1 className="text-6xl font-black text-white">
+            <h1 className="text-6xl font-black text-slate-900">
               Gestión Integral del SIRE
             </h1>
 
           </div>
 
-          <p className="mt-10 max-w-3xl text-xl leading-9 text-slate-300">
+          <p className="mt-10 max-w-3xl text-xl leading-9 text-slate-600">
 
             Administramos tu Registro de Compras y Ventas Electrónico,
             revisamos inconsistencias y presentamos la información conforme

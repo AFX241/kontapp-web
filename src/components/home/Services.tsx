@@ -19,6 +19,7 @@ const services = [
       "IGV, Renta, PDT, PLE y cumplimiento oportuno de tus obligaciones tributarias.",
     icon: ReceiptText,
     href: "/servicios/declaraciones",
+    color: "bg-blue-50 text-blue-600",
   },
   {
     title: "SIRE",
@@ -26,6 +27,7 @@ const services = [
       "Gestión de compras y ventas electrónicas con revisión y validación de comprobantes.",
     icon: FileSpreadsheet,
     href: "/servicios/sire",
+    color: "bg-emerald-50 text-emerald-600",
   },
   {
     title: "Constitución de Empresas",
@@ -33,6 +35,7 @@ const services = [
       "Te acompañamos desde la creación de tu empresa hasta el inicio de actividades.",
     icon: Building2,
     href: "/servicios/constitucion",
+    color: "bg-amber-50 text-amber-600",
   },
   {
     title: "Planillas",
@@ -40,6 +43,7 @@ const services = [
       "PLAME, AFP, CTS, gratificaciones, vacaciones y liquidaciones.",
     icon: Users,
     href: "/servicios/planillas",
+    color: "bg-violet-50 text-violet-600",
   },
   {
     title: "Asesoría Tributaria",
@@ -47,6 +51,7 @@ const services = [
       "Optimiza tu carga tributaria y evita contingencias frente a SUNAT.",
     icon: Landmark,
     href: "/servicios/tributaria",
+    color: "bg-cyan-50 text-cyan-600",
   },
   {
     title: "Herramientas Contables",
@@ -54,92 +59,67 @@ const services = [
       "Calculadoras gratuitas para IGV, Quinta Categoría, CTS, Gratificaciones y más.",
     icon: Calculator,
     href: "/calculadoras",
+    color: "bg-rose-50 text-rose-600",
   },
 ];
 
 export default function Services() {
   return (
-    <section className="bg-slate-50 py-24">
-
+    <section className="bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
 
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-
-          <span className="rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <span className="rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
             Nuestros Servicios
           </span>
 
-          <h2 className="mt-6 text-4xl font-bold text-slate-900">
-
-            Todo lo que tu empresa necesita
-            para mantenerse al día.
-
+          <h2 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Todo lo que tu empresa necesita para mantenerse al día
           </h2>
 
-          <p className="mt-6 text-lg leading-8 text-slate-600">
-
-            Desde declaraciones mensuales hasta asesoría tributaria,
-            KontApp combina experiencia contable con herramientas digitales.
-
+          <p className="mt-4 text-lg leading-8 text-slate-600">
+            Desde declaraciones mensuales hasta asesoría tributaria, KontApp
+            combina experiencia contable con herramientas digitales.
           </p>
-
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {services.map((service, index) => {
-
             const Icon = service.icon;
 
             return (
-
               <motion.div
                 key={service.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * .1 }}
-                className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-blue-600 hover:shadow-xl"
+                transition={{ delay: index * 0.08 }}
+                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
               >
-
-                <div className="mb-6 inline-flex rounded-2xl bg-blue-100 p-4 text-blue-600">
-
-                  <Icon size={34} />
-
+                <div className={`mb-5 inline-flex self-start rounded-xl p-3.5 ${service.color}`}>
+                  <Icon size={28} />
                 </div>
 
-                <h3 className="text-2xl font-bold text-slate-900">
-
+                <h3 className="text-xl font-bold text-slate-900">
                   {service.title}
-
                 </h3>
 
-                <p className="mt-5 leading-8 text-slate-600">
-
+                <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
                   {service.description}
-
                 </p>
 
                 <Link
                   href={service.href}
-                  className="mt-8 inline-flex items-center gap-2 font-semibold text-blue-600 transition group-hover:gap-4"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition group-hover:gap-3"
                 >
                   Más información
-
-                  <ArrowRight size={18} />
-
+                  <ArrowRight size={16} />
                 </Link>
-
               </motion.div>
-
             );
-
           })}
-
         </div>
-
       </div>
-
     </section>
   );
 }
