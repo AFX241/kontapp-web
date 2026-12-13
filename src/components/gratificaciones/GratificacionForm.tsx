@@ -38,7 +38,7 @@ export default function GratificacionForm({
   setBonificacion,
 }: Props) {
   return (
-    <div className="mt-10 grid gap-6 md:grid-cols-2">
+    <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
 
       <div>
         <label className="mb-2 block font-medium">
