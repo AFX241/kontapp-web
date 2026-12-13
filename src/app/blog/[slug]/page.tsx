@@ -10,9 +10,10 @@ async function getPost({ params }: Props) {
   return posts.find((p) => p.slug === slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
-  const { title, description } = await getPost(props);
+  const { title, description, slug } = await getPost(props);
   return {
     title: title + " | KontApp",
+    alternates: { canonical: "https://kontapp.pe/blog/" + slug },
     description,
     openGraph: {
       type: "article",

@@ -4,6 +4,7 @@ import Tools from "@/components/home/Tools";
 import CTA from "@/components/home/CTA";
 import Link from "next/link";
 export const metadata = {
+  alternates: { canonical: "https://kontapp.pe/" },
   title: "Estudio contable en Perú para pymes | KontApp",
   description:
     "Asesoría contable en Perú para pymes y emprendedores. Declaraciones SUNAT, SIRE y planillas. Primera consulta gratis por WhatsApp.",

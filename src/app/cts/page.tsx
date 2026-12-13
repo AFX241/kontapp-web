@@ -48,7 +48,7 @@ export default function CTSPage() {
         icon={Briefcase}
       />
 
-      <div className="rounded-3xl bg-white p-10 shadow-xl">
+      <div className="rounded-3xl bg-white p-4 sm:p-10 shadow-xl">
 
         <CTSForm
           sueldo={sueldo}

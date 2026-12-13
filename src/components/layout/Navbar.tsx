@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, UserRound } from "lucide-react";
+import { Menu, X } from "lucide-react";
 const links = {
   "/": "Inicio",
   "/servicios": "Servicios",
@@ -44,15 +44,6 @@ export default function Navbar() {
             </Link>
           ))}
         </nav>
-        <Link
-          onClick={() => toggle(false)}
-          href="/login"
-          className="ml-auto flex items-center gap-2 rounded-xl bg-[#102b43] px-3 py-3 text-xs font-bold text-white hover:bg-teal-800 sm:px-5 sm:text-sm lg:ml-0"
-        >
-          <UserRound size={17} />
-          <span className="hidden sm:inline">Área de clientes</span>
-          <span className="sm:hidden">Clientes</span>
-        </Link>
         <button
           className="lg:hidden"
           aria-label="Menú"

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { posts } from "./posts";
 export const metadata = {
+  alternates: { canonical: "https://kontapp.pe/blog" },
   title: "Noticias contables y guías SUNAT en Perú | KontApp",
   description:
     "Consulta novedades tributarias, ejemplos de IGV, CTS y gratificaciones para empresas peruanas.",
