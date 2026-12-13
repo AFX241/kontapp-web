@@ -72,7 +72,7 @@ export default function ServiciosPage() {
             Servicios Profesionales
           </span>
 
-          <h1 className="mt-8 max-w-3xl text-6xl font-black text-slate-900">
+          <h1 className="mt-8 max-w-3xl text-4xl sm:text-6xl font-black text-slate-900">
             Soluciones contables para empresas que quieren crecer.
           </h1>
 
@@ -86,7 +86,7 @@ export default function ServiciosPage() {
       {/* SERVICIOS */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="text-center">
-          <h2 className="text-5xl font-black text-slate-900">
+          <h2 className="text-3xl sm:text-5xl font-black text-slate-900">
             Nuestros Servicios
           </h2>
 
@@ -95,20 +95,20 @@ export default function ServiciosPage() {
           </p>
         </div>
 
-        <div className="mt-20 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-20 grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
 
             return (
               <div
                 key={service.title}
-                className="group rounded-3xl border bg-white p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-xl"
+                className="group rounded-3xl border bg-white p-5 sm:p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-xl"
               >
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100">
                   <Icon className="text-blue-600" size={32} />
                 </div>
 
-                <h3 className="text-2xl font-bold">{service.title}</h3>
+                <h3 className="text-xl sm:text-2xl font-bold">{service.title}</h3>
 
                 <p className="mt-4 leading-8 text-slate-600">
                   {service.description}
@@ -130,18 +130,18 @@ export default function ServiciosPage() {
       {/* BENEFICIOS */}
       <section className="bg-slate-50 py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="text-center text-5xl font-black">
+          <h2 className="text-center text-3xl sm:text-5xl font-black">
             ¿Por qué elegir KontApp?
           </h2>
 
-          <div className="mt-20 grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-4">
             {[
               "Más de 9 años de experiencia",
               "Especialistas en SUNAT",
               "Atención personalizada",
               "Automatización contable",
             ].map((item) => (
-              <div key={item} className="rounded-3xl bg-white p-8 shadow">
+              <div key={item} className="rounded-3xl bg-white p-5 sm:p-8 shadow">
                 <CheckCircle2 className="mb-5 text-green-500" size={34} />
 
                 <h3 className="text-xl font-bold">{item}</h3>
@@ -153,8 +153,8 @@ export default function ServiciosPage() {
 
       {/* CTA */}
       <section className="py-28">
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
-          <h2 className="text-5xl font-black">¿Necesitas un contador?</h2>
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-5 sm:p-14 text-center text-white">
+          <h2 className="text-3xl sm:text-5xl font-black">¿Necesitas un contador?</h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-xl text-blue-100">
             Agenda una asesoría gratuita y descubre cómo podemos ayudarte.
@@ -162,7 +162,7 @@ export default function ServiciosPage() {
 
           <Link
             href="/contacto"
-            className="mt-10 inline-flex rounded-2xl bg-white px-8 py-4 text-lg font-bold text-blue-700"
+            className="mt-10 inline-flex rounded-2xl bg-white px-4 sm:px-8 py-4 text-lg font-bold text-blue-700"
           >
             Solicitar Asesoría
           </Link>

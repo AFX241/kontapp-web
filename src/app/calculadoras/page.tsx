@@ -63,7 +63,7 @@ export default function CalculadorasPage() {
           Herramientas gratuitas
         </div>
 
-        <h1 className="mt-6 text-5xl font-bold">Calculadoras Contables</h1>
+        <h1 className="mt-6 text-3xl sm:text-5xl font-bold">Calculadoras Contables</h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
           Herramientas profesionales para empresas, contadores y emprendedores.
@@ -84,7 +84,7 @@ export default function CalculadorasPage() {
         />
       </div>
 
-      <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
         {lista.map((item) => {
           const Icon = item.icono;
 
@@ -104,7 +104,7 @@ export default function CalculadorasPage() {
                 </div>
               )}
 
-              <h2 className="mt-5 text-2xl font-bold">{item.titulo}</h2>
+              <h2 className="mt-5 text-xl sm:text-2xl font-bold">{item.titulo}</h2>
 
               <p className="mt-3 text-slate-600">{item.descripcion}</p>
 
@@ -123,7 +123,7 @@ export default function CalculadorasPage() {
       <div className="mt-20 rounded-3xl bg-slate-50 p-10">
         <h2 className="text-3xl font-bold">Próximamente</h2>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {[
             "Vacaciones",
             "Liquidación",
