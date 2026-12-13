@@ -1,37 +1,29 @@
-import {
-  Calculator,
-  Wallet,
-  Landmark,
-  Receipt,
-  Gift,
-  Briefcase,
-  DollarSign,
-} from "lucide-react";
+import { Wallet, Landmark, Gift, Briefcase, DollarSign } from "lucide-react";
 
 export const toolCategories = [
   {
-  title: "Laboral",
-  tools: [
-    {
-      title: "Quinta Categoría",
-      href: "/calculadoras/quinta-categoria",
-      description: "Calculadora de renta de quinta.",
-      icon: Wallet,
-    },
-    {
-      title: "CTS",
-      href: "/calculadoras/cts",
-      description: "Compensación por Tiempo de Servicios.",
-      icon: Briefcase,
-    },
-    {
-      title: "Gratificaciones",
-      href: "/calculadoras/gratificaciones",
-      description: "Calculadora de gratificaciones.",
-      icon: Gift,
-    },
-  ],
-},
+    title: "Laboral",
+    tools: [
+      {
+        title: "Quinta Categoría",
+        href: "/calculadoras/quinta-categoria",
+        description: "Calculadora de renta de quinta.",
+        icon: Wallet,
+      },
+      {
+        title: "CTS",
+        href: "/calculadoras/cts",
+        description: "Compensación por Tiempo de Servicios.",
+        icon: Briefcase,
+      },
+      {
+        title: "Gratificaciones",
+        href: "/gratificaciones",
+        description: "Calculadora de gratificaciones.",
+        icon: Gift,
+      },
+    ],
+  },
 
   {
     title: "🏛 SUNAT",
@@ -52,5 +44,4 @@ export const toolCategories = [
       },
     ],
   },
-
-  ];
+];

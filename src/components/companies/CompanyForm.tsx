@@ -33,7 +33,6 @@ export default function CompanyForm({ onSuccess }: Props) {
         },
         body: JSON.stringify({
           ...form,
-          ownerId: "TEMP_OWNER",
         }),
       });
 
@@ -177,16 +176,12 @@ export default function CompanyForm({ onSuccess }: Props) {
         <div className="grid grid-cols-2 gap-4">
           <div className="rounded-lg border bg-slate-50 p-3">
             <p className="text-xs text-slate-500">Estado</p>
-            <p className="font-semibold text-green-600">
-              {form.estado}
-            </p>
+            <p className="font-semibold text-green-600">{form.estado}</p>
           </div>
 
           <div className="rounded-lg border bg-slate-50 p-3">
             <p className="text-xs text-slate-500">Condición</p>
-            <p className="font-semibold text-blue-600">
-              {form.condicion}
-            </p>
+            <p className="font-semibold text-blue-600">{form.condicion}</p>
           </div>
         </div>
       )}

@@ -1,13 +1,9 @@
 "use client";
+import { whatsapp } from "@/lib/contact";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Phone,
-  CalendarDays,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone, CalendarDays } from "lucide-react";
 
 const benefits = [
   "Primera asesoría gratuita",
@@ -20,7 +16,6 @@ export default function CTA() {
   return (
     <section className="bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -28,7 +23,6 @@ export default function CTA() {
           className="overflow-hidden rounded-3xl bg-blue-600"
         >
           <div className="grid gap-10 p-10 lg:grid-cols-2 lg:p-14">
-
             <div>
               <span className="rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white">
                 Asesoría profesional
@@ -46,7 +40,7 @@ export default function CTA() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href="https://wa.me/51960621456?text=Hola,%20quiero%20una%20asesoría%20contable."
+                  href={whatsapp}
                   target="_blank"
                   className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-blue-700 transition hover:bg-blue-50"
                 >

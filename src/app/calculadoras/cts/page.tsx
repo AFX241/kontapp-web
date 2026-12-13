@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 
-import {
-  Wallet,
-  Receipt,
-  Landmark,
-  Calculator,
-  Copy,
-  RotateCcw,
-} from "lucide-react";
+import { Wallet, Receipt, Landmark, Calculator } from "lucide-react";
 
 import CalculatorLayout from "@/components/calculators/CalculatorLayout";
 import CalculatorForm from "@/components/calculators/CalculatorForm";
@@ -22,7 +15,6 @@ import CalculatorCTA from "@/components/calculators/CalculatorCTA";
 import CalculatorFeatures from "@/components/calculators/CalculatorFeatures";
 
 export default function CalculadoraCTS() {
-
   const [sueldo, setSueldo] = useState("");
 
   const [asignacion, setAsignacion] = useState("si");
@@ -41,47 +33,28 @@ export default function CalculadoraCTS() {
 
   const sueldoBase = Number(sueldo) || 0;
 
-  const asignacionFamiliar =
-    asignacion === "si"
-      ? 113
-      : 0;
+  const asignacionFamiliar = asignacion === "si" ? 113 : 0;
 
-  const promedioHoras =
-    Number(horasExtras) || 0;
+  const promedioHoras = Number(horasExtras) || 0;
 
-  const promedioComisiones =
-    Number(comisiones) || 0;
+  const promedioComisiones = Number(comisiones) || 0;
 
-  const gratificacionComputable =
-    Number(gratificacion) || 0;
+  const gratificacionComputable = Number(gratificacion) || 0;
 
-  const mesesLaborados =
-    Number(meses) || 0;
+  const mesesLaborados = Number(meses) || 0;
 
-  const diasLaborados =
-    Number(dias) || 0;
+  const diasLaborados = Number(dias) || 0;
 
   const remuneracionComputable =
-    sueldoBase +
-    asignacionFamiliar +
-    promedioHoras +
-    promedioComisiones;
+    sueldoBase + asignacionFamiliar + promedioHoras + promedioComisiones;
 
-  const sextoGratificacion =
-    gratificacionComputable / 6;
+  const sextoGratificacion = gratificacionComputable / 6;
 
-  const baseCTS =
-    remuneracionComputable +
-    sextoGratificacion;
+  const baseCTS = remuneracionComputable + sextoGratificacion;
 
-  const cts =
-
-    ((baseCTS / 12) * mesesLaborados) +
-
-    ((baseCTS / 360) * diasLaborados);
+  const cts = (baseCTS / 12) * mesesLaborados + (baseCTS / 360) * diasLaborados;
 
   function limpiar() {
-
     setSueldo("");
 
     setAsignacion("si");
@@ -97,14 +70,11 @@ export default function CalculadoraCTS() {
     setDias("0");
 
     setPeriodo("mayo");
-
   }
 
   async function copiar() {
-
     await navigator.clipboard.writeText(
-
-`CALCULADORA CTS
+      `CALCULADORA CTS
 
 Remuneración Computable:
 S/ ${remuneracionComputable.toFixed(2)}
@@ -117,18 +87,14 @@ S/ ${baseCTS.toFixed(2)}
 
 CTS:
 S/ ${cts.toFixed(2)}
-`
-
+`,
     );
 
     alert("Resultado copiado");
-
   }
 
   return (
-
     <CalculatorLayout
-
       title="Calculadora CTS"
 
       description="Calcula la Compensación por Tiempo de Servicios de acuerdo con la legislación peruana."
@@ -138,9 +104,8 @@ S/ ${cts.toFixed(2)}
       indicator={periodo === "mayo" ? "Mayo" : "Noviembre"}
 
       indicatorLabel="Período"
-
     >
-              <CalculatorForm
+      <CalculatorForm
         fields={[
           {
             label: "Sueldo Básico (S/)",
@@ -175,7 +140,7 @@ S/ ${cts.toFixed(2)}
             label: "Promedio Horas Extras (S/)",
             element: (
               <CalculatorInput
-                                value={horasExtras}
+                value={horasExtras}
                 onChange={setHorasExtras}
                 placeholder="0"
               />
@@ -185,7 +150,7 @@ S/ ${cts.toFixed(2)}
             label: "Promedio Comisiones (S/)",
             element: (
               <CalculatorInput
-                                value={comisiones}
+                value={comisiones}
                 onChange={setComisiones}
                 placeholder="0"
               />
@@ -195,7 +160,7 @@ S/ ${cts.toFixed(2)}
             label: "Gratificación Computable (S/)",
             element: (
               <CalculatorInput
-                                value={gratificacion}
+                value={gratificacion}
                 onChange={setGratificacion}
                 placeholder="0"
               />
@@ -224,7 +189,7 @@ S/ ${cts.toFixed(2)}
             label: "Meses Computables",
             element: (
               <CalculatorInput
-                                value={meses}
+                value={meses}
                 onChange={setMeses}
                 placeholder="6"
               />
@@ -234,7 +199,7 @@ S/ ${cts.toFixed(2)}
             label: "Días Computables",
             element: (
               <CalculatorInput
-                                value={dias}
+                value={dias}
                 onChange={setDias}
                 placeholder="0"
               />
@@ -243,11 +208,8 @@ S/ ${cts.toFixed(2)}
         ]}
       />
 
-      <CalculatorActions
-        onCopy={copiar}
-        onClear={limpiar}
-      />
-            <CalculatorResults
+      <CalculatorActions onCopy={copiar} onClear={limpiar} />
+      <CalculatorResults
         items={[
           {
             title: "Remuneración Computable",
@@ -275,36 +237,31 @@ S/ ${cts.toFixed(2)}
           },
         ]}
       />
-            <CalculatorInfo
-  title="¿Cómo se calcula la CTS?"
-  description="La Compensación por Tiempo de Servicios (CTS) es un beneficio social que se deposita dos veces al año. El cálculo se realiza sobre la remuneración computable más un sexto de la gratificación."
+      <CalculatorInfo
+        title="¿Cómo se calcula la CTS?"
+        description="La Compensación por Tiempo de Servicios (CTS) es un beneficio social que se deposita dos veces al año. El cálculo se realiza sobre la remuneración computable más un sexto de la gratificación."
 
-  leftTitle="Remuneración computable"
+        leftTitle="Remuneración computable"
 
-  leftItems={[
-    "Sueldo básico.",
-    "Asignación familiar.",
-    "Promedio de horas extras.",
-    "Promedio de comisiones.",
-  ]}
+        leftItems={[
+          "Sueldo básico.",
+          "Asignación familiar.",
+          "Promedio de horas extras.",
+          "Promedio de comisiones.",
+        ]}
 
-  rightTitle="Fórmula"
+        rightTitle="Fórmula"
 
-  rightItems={[
-    "Base = Remuneración + 1/6 Gratificación.",
-    "CTS = (Base ÷ 12 × Meses) + (Base ÷ 360 × Días).",
-    "Depósito en mayo o noviembre.",
-  ]}
-/>
+        rightItems={[
+          "Base = Remuneración + 1/6 Gratificación.",
+          "CTS = (Base ÷ 12 × Meses) + (Base ÷ 360 × Días).",
+          "Depósito en mayo o noviembre.",
+        ]}
+      />
 
-      <CalculatorFeatures
-              />
+      <CalculatorFeatures />
 
-      <CalculatorCTA
-             />
-
+      <CalculatorCTA />
     </CalculatorLayout>
-
   );
-
 }

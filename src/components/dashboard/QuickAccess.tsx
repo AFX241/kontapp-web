@@ -1,18 +1,11 @@
-import {
-  Calculator,
-  Receipt,
-  Landmark,
-  Wallet,
-} from "lucide-react";
+import { Calculator, Receipt, Landmark, Wallet } from "lucide-react";
 
 import ToolCard from "../cards/ToolCard";
 
 export default function QuickAccess() {
   return (
     <section className="mx-auto mt-14 max-w-7xl px-6">
-      <h2 className="mb-6 text-2xl font-bold">
-        Accesos rápidos
-      </h2>
+      <h2 className="mb-6 text-2xl font-bold">Accesos rápidos</h2>
 
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         <ToolCard
@@ -40,7 +33,7 @@ export default function QuickAccess() {
           icon={Receipt}
           title="Gratificaciones"
           description="Calculadora laboral."
-          href="/calculadoras/gratificaciones"
+          href="/gratificaciones"
         />
       </div>
     </section>

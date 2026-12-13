@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Briefcase, Wallet, Calculator } from "lucide-react";
 import { CONFIG } from "@/lib/config";
 
@@ -17,91 +17,65 @@ import CalculatorFeatures from "@/components/calculators/CalculatorFeatures";
 const UIT = CONFIG.UIT;
 
 export default function QuintaCategoriaPage() {
-
   const [sueldo, setSueldo] = useState("");
 
-  const [gratificaciones, setGratificaciones] =
-    useState("2");
+  const [gratificaciones, setGratificaciones] = useState("2");
 
-  const [bonificacion, setBonificacion] =
-    useState("9");
+  const [bonificacion, setBonificacion] = useState("9");
 
-  const [asignacion, setAsignacion] =
-    useState("No");
+  const [asignacion, setAsignacion] = useState("No");
 
-  const [extras, setExtras] =
-    useState("");
+  const [extras, setExtras] = useState("");
 
-  const sueldoMensual =
-    Number(sueldo) || 0;
+  const sueldoMensual = Number(sueldo) || 0;
 
-  const horasExtras =
-    Number(extras) || 0;
+  const horasExtras = Number(extras) || 0;
 
-  const asignacionFamiliar =
-    asignacion === "Si"
-      ? 113
-      : 0;
+  const asignacionFamiliar = asignacion === "Si" ? 113 : 0;
 
-  const ingresoMensual =
-    sueldoMensual +
-    asignacionFamiliar +
-    horasExtras;
+  const ingresoMensual = sueldoMensual + asignacionFamiliar + horasExtras;
 
   const ingresoAnual =
-    ingresoMensual * 12 +
-    ingresoMensual *
-      Number(gratificaciones);
+    ingresoMensual * 12 + ingresoMensual * Number(gratificaciones);
 
   const bonificacionExtra =
-    ingresoMensual *
-    Number(gratificaciones) *
-    (Number(bonificacion) / 100);
+    ingresoMensual * Number(gratificaciones) * (Number(bonificacion) / 100);
 
-  const rentaBruta =
-    ingresoAnual +
-    bonificacionExtra;
+  const rentaBruta = ingresoAnual + bonificacionExtra;
 
-  const rentaNeta =
-    Math.max(
-      0,
-      rentaBruta - UIT * 7
-    );
+  const rentaNeta = Math.max(0, rentaBruta - UIT * 7);
 
   const UIT_VALOR = UIT;
 
-const tramos = [
-  { limite: 5 * UIT_VALOR, tasa: 0.08 },
-  { limite: 20 * UIT_VALOR, tasa: 0.14 },
-  { limite: 35 * UIT_VALOR, tasa: 0.17 },
-  { limite: 45 * UIT_VALOR, tasa: 0.20 },
-  { limite: Infinity, tasa: 0.30 },
-];
+  const tramos = [
+    { limite: 5 * UIT_VALOR, tasa: 0.08 },
+    { limite: 20 * UIT_VALOR, tasa: 0.14 },
+    { limite: 35 * UIT_VALOR, tasa: 0.17 },
+    { limite: 45 * UIT_VALOR, tasa: 0.2 },
+    { limite: Infinity, tasa: 0.3 },
+  ];
 
-let impuesto = 0;
-let restante = rentaNeta;
-let anterior = 0;
+  let impuesto = 0;
+  let restante = rentaNeta;
+  let anterior = 0;
 
-for (const tramo of tramos) {
+  for (const tramo of tramos) {
+    if (restante <= 0) break;
 
-  if (restante <= 0) break;
+    const rango = tramo.limite - anterior;
 
-  const rango = tramo.limite - anterior;
+    const montoGravado = Math.min(restante, rango);
 
-  const montoGravado = Math.min(restante, rango);
+    impuesto += montoGravado * tramo.tasa;
 
-  impuesto += montoGravado * tramo.tasa;
+    restante -= montoGravado;
 
-  restante -= montoGravado;
+    anterior = tramo.limite;
+  }
 
-  anterior = tramo.limite;
-
-}
-
-const retencion = impuesto / 12;
+  const retencion = impuesto / 12;
 
   function limpiar() {
-
     setSueldo("");
 
     setExtras("");
@@ -111,27 +85,20 @@ const retencion = impuesto / 12;
     setBonificacion("9");
 
     setGratificaciones("2");
-
   }
 
   async function copiar() {
-
     await navigator.clipboard.writeText(
-
-`Ingreso anual: S/ ${ingresoAnual.toFixed(2)}
+      `Ingreso anual: S/ ${ingresoAnual.toFixed(2)}
 
 Impuesto anual: S/ ${impuesto.toFixed(2)}
 
-Retención mensual: S/ ${retencion.toFixed(2)}`
-
+Retención mensual: S/ ${retencion.toFixed(2)}`,
     );
-
   }
 
   return (
-
     <CalculatorLayout
-
       title="Calculadora de Quinta Categoría"
 
       description="Calcula la retención mensual estimada del Impuesto a la Renta."
@@ -141,21 +108,14 @@ Retención mensual: S/ ${retencion.toFixed(2)}`
       indicator={`UIT ${UIT}`}
 
       indicatorLabel="Valor UIT"
-
     >
-
       <CalculatorForm
-
         fields={[
-
           {
+            label: "Remuneración mensual",
 
-            label:"Remuneración mensual",
-
-            element:(
-
+            element: (
               <CalculatorInput
-
                 prefix="S/"
 
                 value={sueldo}
@@ -163,139 +123,108 @@ Retención mensual: S/ ${retencion.toFixed(2)}`
                 onChange={setSueldo}
 
                 placeholder="2500"
-
               />
-
-            )
-
+            ),
           },
 
           {
+            label: "Gratificaciones",
 
-            label:"Gratificaciones",
-
-            element:(
-
+            element: (
               <CalculatorSelect
-
                 value={gratificaciones}
 
                 onChange={setGratificaciones}
 
                 options={[
-
                   {
-                    label:"2 Gratificaciones",
-                    value:"2"
+                    label: "2 Gratificaciones",
+                    value: "2",
                   },
 
                   {
-                    label:"1 Gratificación",
-                    value:"1"
+                    label: "1 Gratificación",
+                    value: "1",
                   },
 
                   {
-                    label:"0 Gratificaciones",
-                    value:"0"
-                  }
-
+                    label: "0 Gratificaciones",
+                    value: "0",
+                  },
                 ]}
-
               />
-
-            )
-
+            ),
           },
 
           {
+            label: "Bonificación",
 
-            label:"Bonificación",
-
-            element:(
-
+            element: (
               <CalculatorSelect
-
                 value={bonificacion}
 
                 onChange={setBonificacion}
 
                 options={[
-
                   {
-                    label:"9%",
-                    value:"9"
+                    label: "9%",
+                    value: "9",
                   },
 
                   {
-                    label:"6.75%",
-                    value:"6.75"
-                  }
-
+                    label: "6.75%",
+                    value: "6.75",
+                  },
                 ]}
-
               />
-
-            )
-
+            ),
           },
 
           {
+            label: "Asignación Familiar",
 
-            label:"Asignación Familiar",
-
-            element:(
-
+            element: (
               <CalculatorSelect
-
                 value={asignacion}
 
                 onChange={setAsignacion}
 
                 options={[
-
                   {
-                    label:"Sí",
-                    value:"Si"
+                    label: "Sí",
+                    value: "Si",
                   },
 
                   {
-                    label:"No",
-                    value:"No"
-                  }
-
+                    label: "No",
+                    value: "No",
+                  },
                 ]}
-
               />
-
-            )
-
-          }
-
+            ),
+          },
         ]}
-
       />
 
       <div className="mt-8">
-  <label className="mb-2 block text-sm font-medium text-slate-700">
-    Horas extras / Bonos
-  </label>
+        <label className="mb-2 block text-sm font-medium text-slate-700">
+          Horas extras / Bonos
+        </label>
 
-  <CalculatorInput
-    prefix="S/"
-    value={extras}
-    onChange={setExtras}
-    placeholder="0"
-  />
-</div>
+        <CalculatorInput
+          prefix="S/"
+          value={extras}
+          onChange={setExtras}
+          placeholder="0"
+        />
+      </div>
 
       <CalculatorActions
-
         onCopy={copiar}
 
         onClear={limpiar}
-
       />
-            <CalculatorResults
+      <CalculatorResults
         items={[
           {
             title: "Ingreso Anual",
@@ -344,9 +273,6 @@ Retención mensual: S/ ${retencion.toFixed(2)}`
       <CalculatorCTA />
 
       <CalculatorFeatures />
-
     </CalculatorLayout>
-
   );
-
 }

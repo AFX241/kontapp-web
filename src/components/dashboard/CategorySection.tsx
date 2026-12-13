@@ -1,10 +1,11 @@
+import type { LucideIcon } from "lucide-react";
 import ToolCard from "../cards/ToolCard";
 
 interface Tool {
   title: string;
   description: string;
   href: string;
-  icon: any;
+  icon: LucideIcon;
   disabled?: boolean;
 }
 

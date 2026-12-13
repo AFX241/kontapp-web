@@ -1,5 +1,3 @@
-import { formatoMoneda } from "../../lib/format";
-
 interface QuintaResultadosProps {
   ingresoAnual: number;
   rentaNeta: number;
@@ -50,9 +48,7 @@ export default function QuintaResultados({
           key={card.titulo}
           className={`${card.color} rounded-2xl p-8 shadow-sm`}
         >
-          <p className="text-sm text-slate-500">
-            {card.titulo}
-          </p>
+          <p className="text-sm text-slate-500">{card.titulo}</p>
 
           <h2 className="mt-3 text-4xl font-bold whitespace-nowrap">
             {formatoMoneda(card.valor)}

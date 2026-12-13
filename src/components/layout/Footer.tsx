@@ -21,9 +21,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-6 py-14">
-
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-
           {/* Marca */}
           <div>
             <Link href="/" className="flex items-center gap-3">
@@ -34,9 +32,7 @@ export default function Footer() {
                 height={40}
                 className="h-10 w-10 object-contain"
               />
-              <span className="text-lg font-bold text-slate-900">
-                KontApp
-              </span>
+              <span className="text-lg font-bold text-slate-900">KontApp</span>
             </Link>
 
             <p className="mt-4 text-sm leading-6 text-slate-600">
@@ -104,11 +100,11 @@ export default function Footer() {
 
               <li>
                 <a
-                  href="tel:+51960621456"
+                  href="tel:+51932361792"
                   className="flex items-center gap-2.5 transition hover:text-blue-600"
                 >
                   <Phone size={16} className="text-slate-400" />
-                  +51 960 621 456
+                  +51 932 361 792
                 </a>
               </li>
 
@@ -118,13 +114,11 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} KontApp. Todos los derechos
-            reservados.
+            © {new Date().getFullYear()} KontApp. Todos los derechos reservados.
           </p>
 
           <span className="flex items-center gap-2">
@@ -132,7 +126,6 @@ export default function Footer() {
             Atención en línea
           </span>
         </div>
-
       </div>
     </footer>
   );

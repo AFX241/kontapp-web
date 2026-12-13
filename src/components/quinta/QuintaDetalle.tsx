@@ -1,5 +1,3 @@
-import { formatoMoneda } from "@/lib/format";
-
 interface QuintaDetalleProps {
   detalle: {
     ingresoSueldos: number;
@@ -16,9 +14,7 @@ interface QuintaDetalleProps {
   };
 }
 
-export default function QuintaDetalle({
-  detalle,
-}: QuintaDetalleProps) {
+export default function QuintaDetalle({ detalle }: QuintaDetalleProps) {
   const moneda = (valor: number) =>
     new Intl.NumberFormat("es-PE", {
       style: "currency",
@@ -51,10 +47,7 @@ export default function QuintaDetalle({
 
         <tbody>
           {filas.map(([concepto, monto]) => (
-            <tr
-              key={String(concepto)}
-              className="border-t"
-            >
+            <tr key={String(concepto)} className="border-t">
               <td className="p-4">{concepto}</td>
 
               <td className="p-4 text-right font-semibold">

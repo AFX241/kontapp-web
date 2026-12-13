@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".agents/**", // External skill tooling is separate from the Next app.
     "out/**",
     "build/**",
     "next-env.d.ts",

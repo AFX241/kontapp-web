@@ -57,7 +57,7 @@ const services = [
     title: "Herramientas Contables",
     description:
       "Calculadoras gratuitas para IGV, Quinta Categoría, CTS y Gratificaciones.",
-    href: "/servicios/calculadoras",
+    href: "/calculadoras",
     icon: Calculator,
   },
 ];
@@ -77,8 +77,8 @@ export default function ServiciosPage() {
           </h1>
 
           <p className="mt-8 max-w-2xl text-xl leading-9 text-slate-600">
-            Ayudamos a empresas de todo el Perú a cumplir con SUNAT,
-            automatizar procesos y mantener una contabilidad confiable.
+            Ayudamos a empresas de todo el Perú a cumplir con SUNAT, automatizar
+            procesos y mantener una contabilidad confiable.
           </p>
         </div>
       </section>
@@ -108,9 +108,7 @@ export default function ServiciosPage() {
                   <Icon className="text-blue-600" size={32} />
                 </div>
 
-                <h3 className="text-2xl font-bold">
-                  {service.title}
-                </h3>
+                <h3 className="text-2xl font-bold">{service.title}</h3>
 
                 <p className="mt-4 leading-8 text-slate-600">
                   {service.description}
@@ -143,18 +141,10 @@ export default function ServiciosPage() {
               "Atención personalizada",
               "Automatización contable",
             ].map((item) => (
-              <div
-                key={item}
-                className="rounded-3xl bg-white p-8 shadow"
-              >
-                <CheckCircle2
-                  className="mb-5 text-green-500"
-                  size={34}
-                />
+              <div key={item} className="rounded-3xl bg-white p-8 shadow">
+                <CheckCircle2 className="mb-5 text-green-500" size={34} />
 
-                <h3 className="text-xl font-bold">
-                  {item}
-                </h3>
+                <h3 className="text-xl font-bold">{item}</h3>
               </div>
             ))}
           </div>
@@ -164,9 +154,7 @@ export default function ServiciosPage() {
       {/* CTA */}
       <section className="py-28">
         <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
-          <h2 className="text-5xl font-black">
-            ¿Necesitas un contador?
-          </h2>
+          <h2 className="text-5xl font-black">¿Necesitas un contador?</h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-xl text-blue-100">
             Agenda una asesoría gratuita y descubre cómo podemos ayudarte.

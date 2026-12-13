@@ -1,4 +1,5 @@
 "use client";
+import { chat } from "@/lib/contact";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -40,9 +41,8 @@ const calculators = [
   },
   {
     title: "Gratificaciones",
-    description:
-      "Calcula gratificaciones con bonificación extraordinaria.",
-    href: "/calculadoras/gratificaciones",
+    description: "Calcula gratificaciones con bonificación extraordinaria.",
+    href: "/gratificaciones",
     available: true,
     badge: "Gratis",
     icon: Receipt,
@@ -75,7 +75,6 @@ export default function Tools() {
   return (
     <section className="bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-
         <div className="mb-14 text-center">
           <span className="rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
             Herramientas Gratuitas
@@ -157,12 +156,12 @@ export default function Tools() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-center sm:flex-row sm:text-left">
           <p className="text-sm text-slate-600">
-            ¿Necesitas otra calculadora o una herramienta para tu rubro?
-            La desarrollamos contigo.
+            ¿Necesitas otra calculadora o una herramienta para tu rubro? La
+            desarrollamos contigo.
           </p>
 
           <Link
-            href="https://wa.me/51960621456?text=Hola,%20necesito%20una%20calculadora%20para%20mi%20empresa."
+            href={chat("Hola, necesito una calculadora para mi empresa.")}
             target="_blank"
             className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
           >
