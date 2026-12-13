@@ -14,7 +14,7 @@ export default function ContactoPage() {
             Estamos para ayudarte
           </span>
 
-          <h1 className="mt-8 text-6xl font-black text-slate-900">
+          <h1 className="mt-8 text-4xl sm:text-6xl font-black text-slate-900">
             Contáctanos
           </h1>
 
@@ -28,11 +28,11 @@ export default function ContactoPage() {
       {/* INFORMACIÓN + FORMULARIO */}
 
       <section className="mx-auto max-w-7xl px-6 py-24">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
           {/* INFORMACIÓN */}
 
-          <div>
-            <h2 className="text-4xl font-black text-slate-900">
+          <div className="min-w-0">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900">
               Información de contacto
             </h2>
 
@@ -76,7 +76,7 @@ export default function ContactoPage() {
 
           {/* FORMULARIO */}
 
-          <div className="rounded-3xl border bg-white p-10 shadow-sm">
+          <div className="rounded-3xl border bg-white p-5 sm:p-10 shadow-sm">
             <h2 className="text-3xl font-bold">Envíanos un mensaje</h2>
 
             <p className="mt-3 text-slate-600">
@@ -167,7 +167,7 @@ export default function ContactoPage() {
 
       <section className="bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <h2 className="mb-10 text-center text-4xl font-black">
+          <h2 className="mb-10 text-center text-3xl sm:text-4xl font-black">
             Nuestra ubicación
           </h2>
 
@@ -195,10 +195,10 @@ function InfoCard({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-5 rounded-2xl border bg-white p-6 shadow-sm">
+    <div className="flex items-start gap-3 break-words rounded-2xl border bg-white p-4 sm:p-6 shadow-sm">
       <div className="rounded-xl bg-blue-100 p-3 text-blue-600">{icon}</div>
 
-      <div>
+      <div className="min-w-0">
         <h3 className="font-bold text-slate-900">{title}</h3>
 
         <p className="mt-1 text-slate-600">{value}</p>
