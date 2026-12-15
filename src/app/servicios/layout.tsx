@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Servicios en Perú | KontApp",
-  description: "Servicios en Perú para empresas y trabajadores. Consulta con el equipo contable de KontApp por WhatsApp.",
+  title: "Servicios contables en Perú | KontApp",
+  description: "Cotiza contabilidad, declaraciones ante SUNAT, SIRE, planillas, constitución de empresas y asesoría tributaria.",
   alternates: { canonical: "https://kontapp.pe/servicios" },
 };
 

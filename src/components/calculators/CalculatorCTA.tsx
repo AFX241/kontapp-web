@@ -1,4 +1,4 @@
-import { whatsapp } from "@/lib/contact";
+import WhatsApp from "@/components/WhatsApp";
 export default function CalculatorCTA() {
   return (
     <div className="mt-12 rounded-3xl bg-blue-600 p-8 text-white shadow-xl">
@@ -12,13 +12,7 @@ export default function CalculatorCTA() {
         </div>
 
         <div className="flex flex-wrap gap-4">
-          <a
-            href={whatsapp}
-            target="_blank"
-            className="rounded-2xl bg-white px-8 py-4 font-semibold text-blue-700"
-          >
-            WhatsApp
-          </a>
+          <WhatsApp topic="herramientas">Consultar por WhatsApp</WhatsApp>
 
           <a
             href="mailto:contacto@kontapp.pe"

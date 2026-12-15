@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 const links = {
   "/": "Inicio",
-  "/servicios": "Servicios",
+  "/servicios": "Servicios Contables",
+  "/software": "Software KontApp",
   "/calculadoras": "Calculadoras",
   "/blog": "Recursos",
   "/contacto": "Contacto",
@@ -29,7 +30,7 @@ export default function Navbar() {
         <nav
           className={
             (open ? "flex" : "hidden") +
-            " absolute inset-x-0 top-full flex-col gap-5 bg-white p-6 text-sm font-bold shadow-lg lg:static lg:flex lg:flex-row lg:gap-9 lg:p-0 lg:shadow-none"
+            " absolute inset-x-0 top-full flex-col gap-5 bg-white p-6 text-sm font-bold shadow-lg lg:static lg:flex lg:flex-row lg:gap-6 lg:p-0 lg:shadow-none"
           }
         >
           {Object.entries(links).map(([href, label]) => (

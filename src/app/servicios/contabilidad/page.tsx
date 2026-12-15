@@ -1,8 +1,7 @@
-import Link from "next/link";
+import WhatsApp from "@/components/WhatsApp";
 import {
   Building2,
   CheckCircle2,
-  ArrowRight,
   FileText,
   BarChart3,
   ShieldCheck,
@@ -10,14 +9,14 @@ import {
 
 export default function ContabilidadPage() {
   return (
-    <main>
+    <div className="wrap-anywhere">
       {/* HERO */}
 
       <section className="border-b border-slate-200 bg-slate-50 py-20">
 
         <div className="mx-auto max-w-7xl px-6">
 
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
 
             <div className="rounded-3xl bg-blue-50 p-5">
 
@@ -34,7 +33,7 @@ export default function ContabilidadPage() {
                 Servicio Contable
               </span>
 
-              <h1 className="mt-5 text-6xl font-black text-slate-900">
+              <h1 className="mt-5 text-3xl sm:text-6xl font-black text-slate-900">
                 Contabilidad Integral
               </h1>
 
@@ -46,6 +45,7 @@ export default function ContabilidadPage() {
             Gestionamos la contabilidad de tu empresa para que cumplas con SUNAT
             y puedas tomar mejores decisiones financieras.
           </p>
+          <div className="mt-6"><WhatsApp topic="contabilidad" /></div>
 
         </div>
 
@@ -59,15 +59,14 @@ export default function ContabilidadPage() {
 
           <div>
 
-            <h2 className="text-4xl font-black">
+            <h2 className="text-3xl sm:text-4xl font-black">
               Nos encargamos de tu contabilidad
             </h2>
 
             <p className="mt-8 text-lg leading-9 text-slate-600">
 
               Registramos todas las operaciones contables de tu empresa,
-              elaboramos estados financieros y garantizamos el cumplimiento
-              oportuno de tus obligaciones tributarias.
+              elaboramos estados financieros y revisamos tus obligaciones tributarias.
 
             </p>
 
@@ -86,7 +85,7 @@ export default function ContabilidadPage() {
                 "Conciliaciones bancarias",
                 "Estados financieros",
                 "Libros electrónicos",
-                "Asesoría permanente",
+                "Asesoría contable",
               ].map((item) => (
 
                 <div
@@ -131,7 +130,7 @@ export default function ContabilidadPage() {
           <BenefitCard
             icon={<ShieldCheck size={38} />}
             title="Cumplimiento SUNAT"
-            text="Evita multas y contingencias tributarias."
+            text="Revisión de obligaciones tributarias."
           />
 
         </div>
@@ -142,31 +141,23 @@ export default function ContabilidadPage() {
 
       <section className="py-28">
 
-        <div className="mx-auto max-w-5xl rounded-[36px] bg-blue-600 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[36px] bg-blue-600 p-5 sm:p-14 text-center text-white">
 
-          <h2 className="text-5xl font-black">
+          <h2 className="text-3xl sm:text-5xl font-black">
             Deja tu contabilidad en manos de expertos
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-xl text-blue-100">
-            Agenda una asesoría gratuita y descubre cómo podemos ayudarte.
+            Consulta el alcance y el precio del servicio.
           </p>
 
-          <Link
-            href="/contacto"
-            className="mt-10 inline-flex items-center gap-2 rounded-2xl bg-white px-8 py-4 font-bold text-blue-700"
-          >
-            Solicitar Asesoría
-
-            <ArrowRight size={18} />
-
-          </Link>
+          <div className="mt-10"><WhatsApp topic="contabilidad" /></div>
 
         </div>
 
       </section>
 
-    </main>
+    </div>
   );
 }
 

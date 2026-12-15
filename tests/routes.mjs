@@ -40,3 +40,33 @@ test("Sitemap y metadatos públicos", async () => {
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
   }
 });
+
+test("Portada, datos estructurados y consultas por servicio", async () => {
+  const home = await (await fetch(base)).text();
+  assert.match(home, /Servicios Contables/);
+  assert.match(home, /href="\/software"/);
+  const schema = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(schema.telephone, "+51932361792");
+  assert.equal(schema["@type"], "AccountingService");
+  const messages = new Set();
+  for (const slug of ["contabilidad", "constitucion", "planillas", "declaraciones", "sire", "tributaria", "software"]) {
+    const path = slug === "software" ? "/software" : "/servicios/" + slug;
+    const html = await (await fetch(base + path)).text();
+    const link = html.match(/href="(https:\/\/wa.me\/51932361792\?text=[^"]+)"/);
+    assert.ok(link, path);
+    messages.add(new URL(link[1]).searchParams.get("text"));
+    assert.doesNotMatch(html, /asesoría gratuita|menos de 24 horas/i);
+  }
+  assert.equal(messages.size, 7);
+});
+
+test("Conversiones limitadas a acciones y temas conocidos", async () => {
+  const send = (body, site = "same-origin") => fetch(base + "/api/conversiones", {
+    method: "POST", body, headers: { "Sec-Fetch-Site": site },
+  });
+  assert.equal((await send("clic/software")).status, 204);
+  assert.equal((await send("formulario/planillas")).status, 204);
+  assert.equal((await send("clic/software/texto")).status, 400);
+  assert.equal((await send("clic/constructor")).status, 400);
+  assert.equal((await send("clic/software", "cross-site")).status, 403);
+});

@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Contacto en Perú | KontApp",
-  description: "Contacto en Perú para empresas y trabajadores. Consulta con el equipo contable de KontApp por WhatsApp.",
+  title: "Cotización de servicios contables y software | KontApp",
+  description: "Cotización de servicios contables y software para empresas y trabajadores. Consulta con el equipo contable de KontApp por WhatsApp.",
   alternates: { canonical: "https://kontapp.pe/contacto" },
 };
 

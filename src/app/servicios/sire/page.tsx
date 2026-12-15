@@ -1,11 +1,10 @@
-import Link from "next/link";
+import WhatsApp from "@/components/WhatsApp";
 import {
   FileSpreadsheet,
   Download,
   CheckCircle2,
   ShieldCheck,
   Clock3,
-  ArrowRight,
   Database,
   FileCheck,
   Laptop,
@@ -13,7 +12,7 @@ import {
 
 export default function SirePage() {
   return (
-    <main>
+    <div className="wrap-anywhere">
 
       {/* HERO */}
 
@@ -22,10 +21,10 @@ export default function SirePage() {
         <div className="mx-auto max-w-7xl px-6">
 
           <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
-            Especialistas en SUNAT
+            Registros electrónicos
           </span>
 
-          <div className="mt-8 flex items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-5">
 
             <div className="rounded-3xl bg-blue-50 p-5">
 
@@ -36,7 +35,7 @@ export default function SirePage() {
 
             </div>
 
-            <h1 className="text-6xl font-black text-slate-900">
+            <h1 className="text-3xl sm:text-6xl font-black text-slate-900">
               Gestión Integral del SIRE
             </h1>
 
@@ -49,6 +48,7 @@ export default function SirePage() {
             a los requerimientos de SUNAT.
 
           </p>
+          <div className="mt-6"><WhatsApp topic="sire" /></div>
 
         </div>
 
@@ -62,7 +62,7 @@ export default function SirePage() {
 
           <div>
 
-            <h2 className="text-4xl font-black">
+            <h2 className="text-3xl sm:text-4xl font-black">
               ¿Qué es el SIRE?
             </h2>
 
@@ -123,7 +123,7 @@ export default function SirePage() {
 
         <div className="mx-auto max-w-7xl px-6">
 
-          <h2 className="text-center text-5xl font-black">
+          <h2 className="text-center text-3xl sm:text-5xl font-black">
             ¿Cómo trabajamos?
           </h2>
 
@@ -163,7 +163,7 @@ export default function SirePage() {
 
       <section className="mx-auto max-w-7xl px-6 py-24">
 
-        <h2 className="text-center text-5xl font-black">
+        <h2 className="text-center text-3xl sm:text-5xl font-black">
           Beneficios
         </h2>
 
@@ -171,20 +171,20 @@ export default function SirePage() {
 
           <Benefit
             icon={<Clock3 size={38} />}
-            title="Ahorro de Tiempo"
-            text="Reducimos horas de trabajo manual."
+            title="Procesos"
+            text="Revisamos la propuesta de SUNAT."
           />
 
           <Benefit
             icon={<ShieldCheck size={38} />}
-            title="Menos Riesgos"
-            text="Evita observaciones y multas tributarias."
+            title="Validación"
+            text="Identificamos posibles inconsistencias."
           />
 
           <Benefit
             icon={<FileSpreadsheet size={38} />}
             title="Información Ordenada"
-            text="Toda la documentación correctamente registrada."
+            text="Organizamos los comprobantes por periodo."
           />
 
         </div>
@@ -195,9 +195,9 @@ export default function SirePage() {
 
       <section className="pb-28">
 
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-5 sm:p-14 text-center text-white">
 
-          <h2 className="text-5xl font-black">
+          <h2 className="text-3xl sm:text-5xl font-black">
             Simplifica tu gestión del SIRE
           </h2>
 
@@ -208,21 +208,13 @@ export default function SirePage() {
 
           </p>
 
-          <Link
-            href="/contacto"
-            className="mt-10 inline-flex items-center gap-2 rounded-2xl bg-white px-8 py-4 font-bold text-blue-700"
-          >
-            Solicitar Asesoría
-
-            <ArrowRight size={18} />
-
-          </Link>
+          <div className="mt-10"><WhatsApp topic="sire" /></div>
 
         </div>
 
       </section>
 
-    </main>
+    </div>
   );
 }
 

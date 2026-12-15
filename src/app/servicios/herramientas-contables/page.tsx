@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HerramientasContablesPage() {
   return (
     <main className="mx-auto max-w-7xl px-6 py-16">
@@ -6,7 +8,7 @@ export default function HerramientasContablesPage() {
       </h1>
 
       <p className="mt-4 text-slate-600">
-        Esta sección estará disponible próximamente.
+        <Link className="font-bold text-teal-800 underline" href="/calculadoras">Ver calculadoras de IGV, renta, CTS y gratificaciones</Link>
       </p>
     </main>
   );

@@ -4,7 +4,8 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 const companyLinks = [
   { href: "/", label: "Inicio" },
-  { href: "/servicios", label: "Servicios" },
+  { href: "/servicios", label: "Servicios Contables" },
+  { href: "/software", label: "Software KontApp" },
   { href: "/calculadoras", label: "Calculadoras" },
   { href: "/blog", label: "Blog" },
   { href: "/contacto", label: "Contacto" },
@@ -116,6 +117,7 @@ export default function Footer() {
           </div>
         </div>
 
+        <p className="mt-8 text-sm text-slate-600">Para medir el interés en WhatsApp registramos la acción y el servicio elegido, sin incluir el mensaje ni datos de contacto en la medición.</p>
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row">
           <p>
             © {new Date().getFullYear()} KontApp. Todos los derechos reservados.
@@ -123,7 +125,7 @@ export default function Footer() {
 
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Atención en línea
+            Contacto por WhatsApp
           </span>
         </div>
       </div>

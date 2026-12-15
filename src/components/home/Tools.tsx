@@ -1,5 +1,5 @@
 "use client";
-import { chat } from "@/lib/contact";
+import WhatsApp from "@/components/WhatsApp";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -156,18 +156,10 @@ export default function Tools() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-center sm:flex-row sm:text-left">
           <p className="text-sm text-slate-600">
-            ¿Necesitas otra calculadora o una herramienta para tu rubro? La
-            desarrollamos contigo.
+            ¿Necesitas otra calculadora o una herramienta para tu rubro? Cuéntanos qué necesitas calcular.
           </p>
 
-          <Link
-            href={chat("Hola, necesito una calculadora para mi empresa.")}
-            target="_blank"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
-          >
-            Pedir por WhatsApp
-            <ArrowRight size={16} />
-          </Link>
+          <WhatsApp topic="herramientas">Consultar por WhatsApp</WhatsApp>
         </div>
       </div>
     </section>
