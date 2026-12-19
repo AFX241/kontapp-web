@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Calculadora de CTS en Perú | KontApp",
-  description: "Calculadora de CTS en Perú para empresas y trabajadores. Consulta con el equipo contable de KontApp por WhatsApp.",
+  title: "CTS semestral con comisiones y horas extras | KontApp",
+  description: "Estima tu CTS en Perú con el detalle de meses y días trabajados, gratificación, comisiones y horas extras.",
   alternates: { canonical: "https://kontapp.pe/cts" },
 };
 

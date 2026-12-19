@@ -1,11 +1,10 @@
-import Link from "next/link";
+import WhatsApp from "@/components/WhatsApp";
 import {
   Building2,
   CheckCircle2,
   FilePlus2,
   BadgeCheck,
   Building,
-  ArrowRight,
 } from "lucide-react";
 
 const pasos = [
@@ -21,7 +20,7 @@ const pasos = [
 
 export default function ConstitucionEmpresasPage() {
   return (
-    <main>
+    <div className="wrap-anywhere">
 
       <section className="border-b border-slate-200 bg-slate-50 py-20">
 
@@ -32,7 +31,7 @@ export default function ConstitucionEmpresasPage() {
             size={58}
           />
 
-          <h1 className="mt-8 text-6xl font-black text-slate-900">
+          <h1 className="mt-8 text-3xl sm:text-6xl font-black text-slate-900">
             Constitución de Empresas
           </h1>
 
@@ -40,6 +39,7 @@ export default function ConstitucionEmpresasPage() {
             Te acompañamos desde la idea de negocio hasta que tu empresa
             quede formalmente constituida.
           </p>
+          <div className="mt-6"><WhatsApp topic="constitucion" /></div>
 
         </div>
 
@@ -47,7 +47,7 @@ export default function ConstitucionEmpresasPage() {
 
       <section className="mx-auto max-w-7xl px-6 py-24">
 
-        <h2 className="text-4xl font-black">
+        <h2 className="text-3xl sm:text-4xl font-black">
           Nuestro proceso
         </h2>
 
@@ -85,13 +85,13 @@ export default function ConstitucionEmpresasPage() {
           <Card
             icon={<BadgeCheck />}
             title="Asesoría"
-            text="Elegimos el mejor tipo de empresa."
+            text="Comparamos tipos de empresa."
           />
 
           <Card
             icon={<Building />}
             title="Formalización"
-            text="Empieza a operar rápidamente."
+            text="Revisa los pasos para iniciar actividades."
           />
 
         </div>
@@ -100,25 +100,19 @@ export default function ConstitucionEmpresasPage() {
 
       <section className="py-24">
 
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-5 sm:p-14 text-center text-white">
 
-          <h2 className="text-5xl font-black">
+          <h2 className="text-3xl sm:text-5xl font-black">
             Formaliza tu negocio
           </h2>
 
-          <Link
-            href="/contacto"
-            className="mt-10 inline-flex items-center rounded-2xl bg-white px-8 py-4 font-bold text-blue-700"
-          >
-            Empezar ahora
-            <ArrowRight className="ml-2" />
-          </Link>
+          <div className="mt-10"><WhatsApp topic="constitucion" /></div>
 
         </div>
 
       </section>
 
-    </main>
+    </div>
   );
 }
 

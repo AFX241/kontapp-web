@@ -1,17 +1,16 @@
-import Link from "next/link";
+import WhatsApp from "@/components/WhatsApp";
 import {
   Scale,
   ShieldCheck,
   SearchCheck,
   Landmark,
   FileWarning,
-  ArrowRight,
   CheckCircle2,
 } from "lucide-react";
 
 const servicios = [
   "Planeamiento Tributario",
-  "Consultoría Permanente",
+  "Consultoría tributaria",
   "Fiscalizaciones SUNAT",
   "Reclamos y Apelaciones",
   "Fraccionamientos",
@@ -22,7 +21,7 @@ const servicios = [
 
 export default function AsesoriaTributariaPage() {
   return (
-    <main>
+    <div className="wrap-anywhere">
       {/* HERO */}
 
       <section className="border-b border-slate-200 bg-slate-50 py-20">
@@ -34,7 +33,7 @@ export default function AsesoriaTributariaPage() {
             className="text-blue-600"
           />
 
-          <h1 className="mt-8 text-6xl font-black text-slate-900">
+          <h1 className="mt-8 text-3xl sm:text-6xl font-black text-slate-900">
             Asesoría Tributaria
           </h1>
 
@@ -42,6 +41,7 @@ export default function AsesoriaTributariaPage() {
             Brindamos asesoría especializada para que tu empresa cumpla con
             la normativa tributaria y optimice su carga fiscal.
           </p>
+          <div className="mt-6"><WhatsApp topic="tributaria" /></div>
 
         </div>
 
@@ -51,7 +51,7 @@ export default function AsesoriaTributariaPage() {
 
       <section className="mx-auto max-w-7xl px-6 py-24">
 
-        <h2 className="text-4xl font-black">
+        <h2 className="text-3xl sm:text-4xl font-black">
           ¿Qué ofrecemos?
         </h2>
 
@@ -85,19 +85,19 @@ export default function AsesoriaTributariaPage() {
           <Card
             icon={<ShieldCheck />}
             title="Cumplimiento"
-            text="Evita sanciones y multas."
+            text="Revisa los plazos de presentación."
           />
 
           <Card
             icon={<SearchCheck />}
             title="Prevención"
-            text="Detectamos riesgos antes de SUNAT."
+            text="Revisamos posibles contingencias."
           />
 
           <Card
             icon={<Landmark />}
             title="Planeamiento"
-            text="Reduce la carga tributaria legalmente."
+            text="Evalúa opciones de régimen tributario."
           />
 
           <Card
@@ -114,9 +114,9 @@ export default function AsesoriaTributariaPage() {
 
       <section className="py-28">
 
-        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[40px] bg-blue-600 p-5 sm:p-14 text-center text-white">
 
-          <h2 className="text-5xl font-black">
+          <h2 className="text-3xl sm:text-5xl font-black">
             Protege tu empresa frente a SUNAT
           </h2>
 
@@ -124,19 +124,13 @@ export default function AsesoriaTributariaPage() {
             Nuestro equipo está listo para asesorarte.
           </p>
 
-          <Link
-            href="/contacto"
-            className="mt-10 inline-flex items-center rounded-2xl bg-white px-8 py-4 font-bold text-blue-700"
-          >
-            Solicitar Asesoría
-            <ArrowRight className="ml-2" />
-          </Link>
+          <div className="mt-10"><WhatsApp topic="tributaria" /></div>
 
         </div>
 
       </section>
 
-    </main>
+    </div>
   );
 }
 

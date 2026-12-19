@@ -1,7 +1,6 @@
-import Link from "next/link";
+import WhatsApp from "@/components/WhatsApp";
 import {
   Users,
-  ArrowRight,
   CheckCircle2,
   Briefcase,
   CalendarClock,
@@ -23,24 +22,24 @@ export default function PlanillasPage() {
   ];
 
   return (
-    <main>
+    <div className="wrap-anywhere">
       <section className="border-b border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-6">
           <Users className="text-blue-600" size={56} />
-          <h1 className="mt-6 text-6xl font-black text-slate-900">
+          <h1 className="mt-6 text-3xl sm:text-6xl font-black text-slate-900">
             Gestión de Planillas
           </h1>
 
           <p className="mt-8 max-w-3xl text-xl leading-9 text-slate-600">
-            Administramos la nómina de tus trabajadores cumpliendo toda la
-            normativa laboral y tributaria vigente.
+            Administramos la nómina de tus trabajadores y revisamos las obligaciones laborales y tributarias.
           </p>
+          <div className="mt-6"><WhatsApp topic="planillas" /></div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-24">
 
-        <h2 className="text-4xl font-black">
+        <h2 className="text-3xl sm:text-4xl font-black">
           Nuestros servicios
         </h2>
 
@@ -66,16 +65,16 @@ export default function PlanillasPage() {
 
           <Benefit icon={<Briefcase />} title="Cumplimiento Laboral" />
 
-          <Benefit icon={<CalendarClock />} title="Presentaciones Puntuales" />
+          <Benefit icon={<CalendarClock />} title="Cronograma de presentación" />
 
-          <Benefit icon={<FileCheck />} title="Documentación Completa" />
+          <Benefit icon={<FileCheck />} title="Documentación laboral" />
 
         </div>
 
       </section>
 
       <CTA />
-    </main>
+    </div>
   );
 }
 
@@ -98,18 +97,12 @@ function Benefit({ icon, title }: BenefitProps) {
 function CTA() {
   return (
     <section className="py-24">
-      <div className="mx-auto max-w-5xl rounded-[36px] bg-blue-600 p-14 text-center text-white">
-        <h2 className="text-5xl font-black">
+      <div className="mx-auto max-w-5xl rounded-[36px] bg-blue-600 p-5 sm:p-14 text-center text-white">
+        <h2 className="text-3xl sm:text-5xl font-black">
           Optimiza la gestión de tu personal
         </h2>
 
-        <Link
-          href="/contacto"
-          className="mt-10 inline-flex rounded-2xl bg-white px-8 py-4 font-bold text-blue-700"
-        >
-          Solicitar Asesoría
-          <ArrowRight className="ml-2" />
-        </Link>
+        <div className="mt-10"><WhatsApp topic="planillas" /></div>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
-import Link from "next/link";
+import WhatsApp from "@/components/WhatsApp";
 import {
   Landmark,
-  ArrowRight,
   CheckCircle2,
   Calendar,
   ShieldCheck,
@@ -10,13 +9,13 @@ import {
 
 export default function DeclaracionesPage() {
   return (
-    <main>
+    <div className="wrap-anywhere">
       {/* HERO */}
 
       <section className="border-b border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-6">
 
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
 
             <div className="rounded-3xl bg-blue-50 p-5">
               <Landmark
@@ -31,7 +30,7 @@ export default function DeclaracionesPage() {
                 Servicio Tributario
               </span>
 
-              <h1 className="mt-5 text-6xl font-black text-slate-900">
+              <h1 className="mt-5 text-3xl sm:text-6xl font-black text-slate-900">
                 Declaraciones Mensuales
               </h1>
 
@@ -40,8 +39,9 @@ export default function DeclaracionesPage() {
           </div>
 
           <p className="mt-10 max-w-3xl text-xl leading-9 text-slate-600">
-            Nos encargamos de presentar correctamente tus obligaciones tributarias ante SUNAT para evitar multas y contingencias.
+            Nos encargamos de preparar y presentar tus declaraciones tributarias ante SUNAT.
           </p>
+          <div className="mt-6"><WhatsApp topic="declaraciones" /></div>
 
         </div>
       </section>
@@ -50,7 +50,7 @@ export default function DeclaracionesPage() {
 
       <section className="mx-auto max-w-7xl px-6 py-24">
 
-        <h2 className="text-4xl font-black">
+        <h2 className="text-3xl sm:text-4xl font-black">
           ¿Qué realizamos?
         </h2>
 
@@ -92,14 +92,14 @@ export default function DeclaracionesPage() {
 
           <Card
             icon={<Calendar size={36} />}
-            title="Presentación Puntual"
-            text="Nunca olvides un vencimiento."
+            title="Cronograma SUNAT"
+            text="Revisamos las fechas de vencimiento."
           />
 
           <Card
             icon={<ShieldCheck size={36} />}
             title="Cumplimiento SUNAT"
-            text="Reducimos riesgos tributarios."
+            text="Revisamos posibles contingencias."
           />
 
           <Card
@@ -116,9 +116,9 @@ export default function DeclaracionesPage() {
 
       <section className="py-28">
 
-        <div className="mx-auto max-w-5xl rounded-[36px] bg-blue-600 p-14 text-center text-white">
+        <div className="mx-auto max-w-5xl rounded-[36px] bg-blue-600 p-5 sm:p-14 text-center text-white">
 
-          <h2 className="text-5xl font-black">
+          <h2 className="text-3xl sm:text-5xl font-black">
             Deja tus declaraciones en manos expertas
           </h2>
 
@@ -126,21 +126,13 @@ export default function DeclaracionesPage() {
             Nosotros nos encargamos de cumplir con SUNAT mientras tú haces crecer tu empresa.
           </p>
 
-          <Link
-            href="/contacto"
-            className="mt-10 inline-flex items-center gap-2 rounded-2xl bg-white px-8 py-4 font-bold text-blue-700"
-          >
-            Solicitar Asesoría
-
-            <ArrowRight size={18} />
-
-          </Link>
+          <div className="mt-10"><WhatsApp topic="declaraciones" /></div>
 
         </div>
 
       </section>
 
-    </main>
+    </div>
   );
 }
 

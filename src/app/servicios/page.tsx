@@ -14,14 +14,14 @@ const services = [
   {
     title: "Contabilidad Integral",
     description:
-      "Registro contable, estados financieros y asesoría permanente para empresas.",
+      "Registro contable, estados financieros y asesoría contable para empresas.",
     href: "/servicios/contabilidad",
     icon: Building2,
   },
   {
     title: "Declaraciones Mensuales",
     description:
-      "IGV, Renta, PDT, PLE y cumplimiento oportuno de tus obligaciones tributarias.",
+      "IGV, Renta, PDT, PLE y revisión de tus obligaciones tributarias.",
     href: "/servicios/declaraciones",
     icon: Landmark,
   },
@@ -49,7 +49,7 @@ const services = [
   {
     title: "Asesoría Tributaria",
     description:
-      "Optimiza tu carga tributaria y evita contingencias frente a SUNAT.",
+      "Revisa tus obligaciones y riesgos tributarios ante SUNAT.",
     href: "/servicios/tributaria",
     icon: Landmark,
   },
@@ -73,7 +73,7 @@ export default function ServiciosPage() {
           </span>
 
           <h1 className="mt-8 max-w-3xl text-4xl sm:text-6xl font-black text-slate-900">
-            Soluciones contables para empresas que quieren crecer.
+            Servicios Contables para empresas
           </h1>
 
           <p className="mt-8 max-w-2xl text-xl leading-9 text-slate-600">
@@ -91,7 +91,7 @@ export default function ServiciosPage() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-600">
-            Todo lo que necesita tu empresa en un solo lugar.
+            Elige el servicio que necesitas cotizar.
           </p>
         </div>
 
@@ -136,8 +136,8 @@ export default function ServiciosPage() {
 
           <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-4">
             {[
-              "Más de 9 años de experiencia",
-              "Especialistas en SUNAT",
+              "Gestión de planillas",
+              "Declaraciones SUNAT",
               "Atención personalizada",
               "Automatización contable",
             ].map((item) => (
@@ -157,14 +157,14 @@ export default function ServiciosPage() {
           <h2 className="text-3xl sm:text-5xl font-black">¿Necesitas un contador?</h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-xl text-blue-100">
-            Agenda una asesoría gratuita y descubre cómo podemos ayudarte.
+            Cuéntanos qué tareas necesitas delegar para solicitar una cotización.
           </p>
 
           <Link
             href="/contacto"
             className="mt-10 inline-flex rounded-2xl bg-white px-4 sm:px-8 py-4 text-lg font-bold text-blue-700"
           >
-            Solicitar Asesoría
+            Solicitar cotización
           </Link>
         </div>
       </section>

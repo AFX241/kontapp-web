@@ -5,14 +5,27 @@ import CTA from "@/components/home/CTA";
 import Link from "next/link";
 export const metadata = {
   alternates: { canonical: "https://kontapp.pe/" },
-  title: "Estudio contable en Perú para pymes | KontApp",
+  title: "Servicios contables en Perú y Software KontApp",
   description:
-    "Asesoría contable en Perú para pymes y emprendedores. Declaraciones SUNAT, SIRE y planillas. Primera consulta gratis por WhatsApp.",
+    "Asesoría contable en Perú para pymes y emprendedores. Declaraciones SUNAT, SIRE y planillas. Cotiza por WhatsApp o consulta por Software KontApp.",
+};
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  name: "KontApp",
+  url: metadata.alternates.canonical,
+  telephone: "+51932361792",
+  areaServed: "Perú",
+  address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
 };
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
+      }} />
       <Hero />
       <Services />
       <Tools />

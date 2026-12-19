@@ -6,14 +6,14 @@ import { motion } from "framer-motion";
 const stats = [
   {
     icon: Building2,
-    value: "+40",
-    title: "Años de experiencia",
+    value: "Pymes",
+    title: "Servicios contables",
     description: "Brindando servicios contables y tributarios.",
     color: "bg-blue-50 text-blue-600",
   },
   {
     icon: BriefcaseBusiness,
-    value: "100%",
+    value: "Asesoría",
     title: "Atención personalizada",
     description: "Cada empresa recibe asesoría según su necesidad.",
     color: "bg-emerald-50 text-emerald-600",
@@ -21,14 +21,14 @@ const stats = [
   {
     icon: ShieldCheck,
     value: "SUNAT",
-    title: "Especialistas",
+    title: "Tributos",
     description: "Experiencia en SIRE, declaraciones y fiscalización.",
     color: "bg-amber-50 text-amber-600",
   },
   {
     icon: FileText,
-    value: "12",
-    title: "Reportes al año",
+    value: "Informes",
+    title: "Reportes financieros",
     description: "Estados financieros claros para tomar decisiones a tiempo.",
     color: "bg-violet-50 text-violet-600",
   },

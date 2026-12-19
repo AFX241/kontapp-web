@@ -16,7 +16,7 @@ const services = [
   {
     title: "Declaraciones Mensuales",
     description:
-      "IGV, Renta, PDT, PLE y cumplimiento oportuno de tus obligaciones tributarias.",
+      "IGV, Renta, PDT, PLE y revisión de tus obligaciones tributarias.",
     icon: ReceiptText,
     href: "/servicios/declaraciones",
     color: "bg-blue-50 text-teal-700",
@@ -48,7 +48,7 @@ const services = [
   {
     title: "Asesoría Tributaria",
     description:
-      "Optimiza tu carga tributaria y evita contingencias frente a SUNAT.",
+      "Revisa tus obligaciones y riesgos tributarios ante SUNAT.",
     icon: Landmark,
     href: "/servicios/tributaria",
     color: "bg-cyan-50 text-cyan-600",
