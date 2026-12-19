@@ -1,7 +1,5 @@
 {
   "git": {
-    "deploymentEnabled": {
-      "feat/kontapp-cotizaciones": false
-    }
+    "deploymentEnabled": false
   }
 }
