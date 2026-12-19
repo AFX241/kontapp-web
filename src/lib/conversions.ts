@@ -2,7 +2,7 @@ import { isTopic, type Topic } from "./contact";
 
 type Count = { action: string; topic: Topic; count: number };
 
-export function conversionHandler(report: (entry: Count) => void, now = Date.now) {
+export function conversionHandler(report?: (entry: Count) => void, now = Date.now) {
   // Fixed vocabulary bounds the maps even when clients forge headers.
   const totals = new Map<string, Count>();
   const byTopic = new Map<Topic, number>();
@@ -25,7 +25,7 @@ export function conversionHandler(report: (entry: Count) => void, now = Date.now
       const time = now();
       const current = Math.floor(time / 60000);
       if (minute !== current) {
-        if (current === minute + 1) totals.forEach(entry => report(entry));
+        if (report && current === minute + 1) totals.forEach(entry => report(entry));
         totals.clear();
         byTopic.clear();
         minute = current;
@@ -67,7 +67,7 @@ export function conversionHandler(report: (entry: Count) => void, now = Date.now
     const used = byTopic.get(topic) ?? 0;
     if (used >= 20) return rateLimited();
     byTopic.set(topic, used + 1);
-    totals.set(key, { action, topic, count: (totals.get(key)?.count ?? 0) + 1 });
+    if (report) totals.set(key, { action, topic, count: (totals.get(key)?.count ?? 0) + 1 });
     return reply(204);
   };
 }

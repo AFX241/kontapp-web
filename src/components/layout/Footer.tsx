@@ -117,7 +117,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-8 text-sm text-slate-600">Para medir el interés en WhatsApp agrupamos los intentos por minuto, acción y servicio, sin incluir el mensaje ni datos de contacto en la medición.</p>
+        {process.env.NEXT_PUBLIC_CONVERSIONS_ENABLED === "true" && <p className="mt-8 text-sm text-slate-600">Para medir el interés en WhatsApp agrupamos los intentos por minuto, acción y servicio, sin incluir el mensaje ni datos de contacto en la medición.</p>}
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row">
           <p>
             © {new Date().getFullYear()} KontApp. Todos los derechos reservados.

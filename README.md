@@ -37,6 +37,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Métricas de contacto y privacidad
 
+La medición está desactivada por defecto. El cliente solo envía eventos si
+NEXT_PUBLIC_CONVERSIONS_ENABLED=true al compilar. El servidor solo agrega y
+emite métricas con CONVERSIONS_ENABLED=true en ejecución. Con ambos apagados
+se mantienen la validación y los límites antiabuso de la API. Verificar la
+retención antes de activar ambas opciones. Lo siguiente aplica al activarlas.
+
 POST /api/conversiones cuenta intentos de abrir WhatsApp, sin confirmar envíos
 ni identificar usuarios únicos. DNT y GPC desactivan la medición. El texto
 libre solo se incorpora al enlace de WhatsApp. No registrar cuerpos, IP,
@@ -61,3 +67,65 @@ exportaciones. Revisar por separado los logs de acceso del proxy y evitar
 capturar cuerpos o parámetros. Si no se puede garantizar el plazo, desactivar
 la salida de métricas antes del despliegue. La aplicación no controla el
 borrado de los logs del proveedor. No se requiere una base de datos.
+
+## Cloudflare Workers Free
+
+Worker `kontapp-web`, Next.js 16.2.11, OpenNext 1.20.2 y Wrangler 4.176.0.
+Usar Node 24 (probado con 24.22.3). Instalar también devDependencies con
+`npm ci`. Mantener el lockfile. No se necesitan R2, Images, KV ni bases de
+datos. Las imágenes locales se sirven directamente. La autorreferencia del
+Worker debe conservar el nombre de wrangler.jsonc.
+
+### Prueba exclusivamente local
+
+1. Ejecutar `npm run lint`, `npm test`, `npm run cf:build` y `npm run cf:check`.
+   Este último solo empaqueta con --dry-run. Revisar el gzip frente al límite
+   Free de 3 MiB. El consumo de CPU real requiere una prueba posterior en Cloudflare.
+2. Ejecutar `npm run cf:preview -- --port 8787`.
+3. En otra terminal ejecutar `TEST_BASE_URL=http://127.0.0.1:8787 npm run test:routes`.
+4. Interceptar wa.me al probar los botones y el formulario. Verificar el
+   destinatario, el texto y la ausencia de solicitudes a /api/conversiones.
+
+### Workers Builds desde GitHub
+
+Aplicar únicamente al autorizar el primer despliegue. El botón de guardar y
+desplegar puede iniciar la publicación inmediatamente.
+
+| Campo | Valor |
+| --- | --- |
+| Repository | AFX241/kontapp-web |
+| Worker name | kontapp-web |
+| Root directory | / |
+| Production branch temporal del Worker | feat/kontapp-cotizaciones |
+| NODE_VERSION en compilación | 24.22.3 |
+| Build command | npm run cf:build |
+| Deploy command | npm run cf:deploy |
+| Non-production branch deploy command (preview remoto) | npm run cf:upload |
+| Preview command en terminal local | npm run cf:preview |
+
+Comprobar primero que el nombre esté libre o que el Worker existente sea
+exclusivamente de pruebas, sin dominios ni rutas activos. Mantener desactivados
+los builds automáticos de otras ramas, incluido main. Seleccionar la rama de
+desarrollo como rama de publicación del Worker y ejecutar el primer deploy
+manualmente desde la configuración de Builds cuando se autorice. Si la
+interfaz exige una primera publicación antes de permitir elegir rama, desde
+un checkout limpio de esa rama ya compilado se puede usar
+`npm run cf:deploy` con Wrangler autenticado en la cuenta correcta y vincular
+Builds después. No usar la opción de publicar desde main.
+
+La primera publicación activa el Worker en workers.dev y puede ser pública.
+No adjuntar kontapp.pe, no crear rutas de zona ni cambiar DNS. Para futuras
+ramas de prueba, `npm run cf:upload` sube una versión al Worker ya creado
+sin sustituir la versión activa. También es una operación remota. El servidor
+local de preview no sirve como comando de subida de versiones.
+
+Antes de una migración de dominio, probar en workers.dev la CPU de rutas HTML
+y API, errores 1102, respuestas 404, redirecciones 308, sitemap y WhatsApp.
+Conservar las URL canónicas de kontapp.pe y evitar indexar la vista previa.
+Si se excede la cuota gratuita, detener la migración y evaluar la exportación
+estática con función separada. No activar facturación.
+
+Durante la preparación, vercel.json excluye únicamente la rama
+`feat/kontapp-cotizaciones` de los despliegues automáticos de Vercel.
+El commit de preparación incluye [skip ci] para omitir builds automáticos.
+Al autorizar el primer despliegue, usar la ejecución manual con ese commit.

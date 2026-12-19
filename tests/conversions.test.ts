@@ -42,3 +42,16 @@ test("Rechaza formatos inesperados y limita incluso intentos inválidos", async 
   for (let i = 1; i < 120; i++) assert.equal((await send("abc")).status, 400);
   assert.equal((await send()).status, 429);
 });
+
+test("Sin medición se conservan la validación y el límite por tema", async () => {
+  const post = conversionHandler(undefined, () => 0);
+  const send = (body: string) => post(new Request("http://localhost/api/conversiones", {
+    method: "POST", body, headers: {
+      "sec-fetch-site": "same-origin", "x-kontapp-event": "1",
+      "content-length": String(Buffer.byteLength(body)),
+    },
+  }));
+  assert.equal((await send("clic/desconocido")).status, 400);
+  for (let i = 0; i < 20; i++) assert.equal((await send("clic/software")).status, 204);
+  assert.equal((await send("clic/software")).status, 429);
+});

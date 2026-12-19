@@ -4,6 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { chat, inquiry, type Topic } from "@/lib/contact";
 
 export function measure(action: "clic" | "formulario", topic: Topic) {
+  if (process.env.NEXT_PUBLIC_CONVERSIONS_ENABLED !== "true") return;
   if (navigator.doNotTrack === "1" ||
       ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return;
   void fetch("/api/conversiones", {
