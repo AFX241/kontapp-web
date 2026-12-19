@@ -31,11 +31,16 @@ test("Sitemap y metadatos públicos", async () => {
   const xml = await (await fetch(base + "/sitemap.xml")).text();
   const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
   assert.ok(urls.some(url => url.includes("/blog/")));
+  const titles = new Set();
   for (const url of urls) {
     const response = await fetch(base + new URL(url).pathname);
     assert.equal(response.status, 200, url);
     const html = await response.text();
     assert.match(html, /<title>.+?<\/title>/, url);
+    const title = html.match(/<title>(.+?)<\/title>/)[1];
+    assert.ok(!titles.has(title), url);
+    titles.add(title);
+    assert.equal(html.match(/<h1\b/g)?.length, 1, url);
     assert.ok(html.includes('name="description"'), url);
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
   }
@@ -62,7 +67,7 @@ test("Portada, datos estructurados y consultas por servicio", async () => {
 
 test("Conversiones limitadas a acciones y temas conocidos", async () => {
   const send = (body, site = "same-origin") => fetch(base + "/api/conversiones", {
-    method: "POST", body, headers: { "Sec-Fetch-Site": site },
+    method: "POST", body, headers: { "Sec-Fetch-Site": site, "X-KontApp-Event": "1" },
   });
   assert.equal((await send("clic/software")).status, 204);
   assert.equal((await send("formulario/planillas")).status, 204);

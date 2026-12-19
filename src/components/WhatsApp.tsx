@@ -8,6 +8,7 @@ export function measure(action: "clic" | "formulario", topic: Topic) {
       ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return;
   void fetch("/api/conversiones", {
     method: "POST",
+    headers: { "X-KontApp-Event": "1" },
     body: action + "/" + topic,
     credentials: "omit",
     referrerPolicy: "no-referrer",

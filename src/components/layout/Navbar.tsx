@@ -30,7 +30,7 @@ export default function Navbar() {
         <nav
           className={
             (open ? "flex" : "hidden") +
-            " absolute inset-x-0 top-full flex-col gap-5 bg-white p-6 text-sm font-bold shadow-lg lg:static lg:flex lg:flex-row lg:gap-6 lg:p-0 lg:shadow-none"
+            " absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto lg:max-h-none lg:overflow-visible flex-col gap-5 bg-white p-6 text-sm font-bold shadow-lg lg:static lg:flex lg:flex-row lg:gap-6 lg:p-0 lg:shadow-none"
           }
         >
           {Object.entries(links).map(([href, label]) => (
@@ -46,7 +46,7 @@ export default function Navbar() {
           ))}
         </nav>
         <button
-          className="lg:hidden"
+          className="grid size-12 shrink-0 place-items-center lg:hidden"
           aria-label="Menú"
           aria-expanded={open}
           onClick={() => toggle(!open)}

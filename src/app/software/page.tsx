@@ -11,10 +11,10 @@ export default function Software() {
   return (
     <section className="bg-linear-to-br from-blue-50 to-emerald-50 px-5 py-16">
       <div className="mx-auto max-w-4xl">
-        <p className="font-bold text-teal-800">Tecnología para empresas</p>
+        <p className="font-bold text-teal-800">Software como servicio (SaaS)</p>
         <h1 className="my-5 text-4xl font-black text-blue-950 sm:text-6xl">Software KontApp</h1>
         <p className="max-w-2xl text-lg leading-8">
-          ¿Quieres gestionar tu contabilidad con software? Cuéntanos qué proceso necesitas resolver para consultar las funciones disponibles y su costo.
+          ¿Quieres que tu equipo gestione la contabilidad en línea? Cuéntanos qué proceso necesitas resolver para consultar las funciones disponibles y su costo.
         </p>
         <ul className="my-8 grid gap-4 sm:grid-cols-3">
           {["¿Qué tareas quieres automatizar?", "¿Cuántas personas necesitan acceso?", "¿Qué sistema utilizas hoy?"].map(question => (
