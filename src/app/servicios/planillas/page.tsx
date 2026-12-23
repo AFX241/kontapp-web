@@ -1,4 +1,4 @@
-import WhatsApp from "@/components/WhatsApp";
+import WhatsApp, { ServiceContact } from "@/components/WhatsApp";
 import {
   Users,
   CheckCircle2,
@@ -33,7 +33,7 @@ export default function PlanillasPage() {
           <p className="mt-8 max-w-3xl text-xl leading-9 text-slate-600">
             Administramos la nómina de tus trabajadores y revisamos las obligaciones laborales y tributarias.
           </p>
-          <div className="mt-6"><WhatsApp topic="planillas" /></div>
+          <ServiceContact topic="planillas" />
         </div>
       </section>
 
@@ -102,7 +102,7 @@ function CTA() {
           Optimiza la gestión de tu personal
         </h2>
 
-        <div className="mt-10"><WhatsApp topic="planillas" /></div>
+        <div className="mt-10"><WhatsApp placement="cierre" topic="planillas" /></div>
       </div>
     </section>
   );

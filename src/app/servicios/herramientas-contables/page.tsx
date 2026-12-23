@@ -1,3 +1,4 @@
+import { ServiceContact } from "@/components/WhatsApp";
 import Link from "next/link";
 
 export default function HerramientasContablesPage() {
@@ -10,6 +11,7 @@ export default function HerramientasContablesPage() {
       <p className="mt-4 text-slate-600">
         <Link className="font-bold text-teal-800 underline" href="/calculadoras">Ver calculadoras de IGV, renta, CTS y gratificaciones</Link>
       </p>
+      <ServiceContact topic="herramientas" />
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import WhatsApp from "@/components/WhatsApp";
+import WhatsApp, { ServiceContact } from "@/components/WhatsApp";
 import {
   Scale,
   ShieldCheck,
@@ -41,7 +41,7 @@ export default function AsesoriaTributariaPage() {
             Brindamos asesoría especializada para que tu empresa cumpla con
             la normativa tributaria y optimice su carga fiscal.
           </p>
-          <div className="mt-6"><WhatsApp topic="tributaria" /></div>
+          <ServiceContact topic="tributaria" />
 
         </div>
 
@@ -124,7 +124,7 @@ export default function AsesoriaTributariaPage() {
             Nuestro equipo está listo para asesorarte.
           </p>
 
-          <div className="mt-10"><WhatsApp topic="tributaria" /></div>
+          <div className="mt-10"><WhatsApp placement="cierre" topic="tributaria" /></div>
 
         </div>
 

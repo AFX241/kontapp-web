@@ -1,4 +1,4 @@
-import WhatsApp from "@/components/WhatsApp";
+import WhatsApp, { ServiceContact } from "@/components/WhatsApp";
 import {
   Building2,
   CheckCircle2,
@@ -39,7 +39,7 @@ export default function ConstitucionEmpresasPage() {
             Te acompañamos desde la idea de negocio hasta que tu empresa
             quede formalmente constituida.
           </p>
-          <div className="mt-6"><WhatsApp topic="constitucion" /></div>
+          <ServiceContact topic="constitucion" />
 
         </div>
 
@@ -106,7 +106,7 @@ export default function ConstitucionEmpresasPage() {
             Formaliza tu negocio
           </h2>
 
-          <div className="mt-10"><WhatsApp topic="constitucion" /></div>
+          <div className="mt-10"><WhatsApp placement="cierre" topic="constitucion" /></div>
 
         </div>
 

@@ -1,4 +1,4 @@
-import WhatsApp from "@/components/WhatsApp";
+import WhatsApp, { ServiceContact } from "@/components/WhatsApp";
 import {
   FileSpreadsheet,
   Download,
@@ -48,7 +48,7 @@ export default function SirePage() {
             a los requerimientos de SUNAT.
 
           </p>
-          <div className="mt-6"><WhatsApp topic="sire" /></div>
+          <ServiceContact topic="sire" />
 
         </div>
 
@@ -208,7 +208,7 @@ export default function SirePage() {
 
           </p>
 
-          <div className="mt-10"><WhatsApp topic="sire" /></div>
+          <div className="mt-10"><WhatsApp placement="cierre" topic="sire" /></div>
 
         </div>
 

@@ -159,7 +159,7 @@ export default function Tools() {
             ¿Necesitas otra calculadora o una herramienta para tu rubro? Cuéntanos qué necesitas calcular.
           </p>
 
-          <WhatsApp topic="herramientas">Consultar por WhatsApp</WhatsApp>
+          <WhatsApp placement="tools" topic="herramientas">Consultar por WhatsApp</WhatsApp>
         </div>
       </div>
     </section>

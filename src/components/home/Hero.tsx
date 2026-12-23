@@ -19,7 +19,7 @@ export default function Hero() {
             ¿Buscas un contador? Cotiza la gestión de tus declaraciones ante SUNAT, libros electrónicos y planillas.
           </p>
           <div className="my-7 flex flex-wrap items-center gap-5">
-            <WhatsApp topic="servicios" />
+            <WhatsApp placement="hero" topic="servicios" />
             <Link className="flex items-center gap-2 font-bold hover:underline" href="/servicios">
               Ver servicios <ArrowRight size={18} />
             </Link>

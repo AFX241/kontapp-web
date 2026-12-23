@@ -1,4 +1,4 @@
-import WhatsApp from "@/components/WhatsApp";
+import WhatsApp, { ServiceContact } from "@/components/WhatsApp";
 import {
   Landmark,
   CheckCircle2,
@@ -41,7 +41,7 @@ export default function DeclaracionesPage() {
           <p className="mt-10 max-w-3xl text-xl leading-9 text-slate-600">
             Nos encargamos de preparar y presentar tus declaraciones tributarias ante SUNAT.
           </p>
-          <div className="mt-6"><WhatsApp topic="declaraciones" /></div>
+          <ServiceContact topic="declaraciones" />
 
         </div>
       </section>
@@ -126,7 +126,7 @@ export default function DeclaracionesPage() {
             Nosotros nos encargamos de cumplir con SUNAT mientras tú haces crecer tu empresa.
           </p>
 
-          <div className="mt-10"><WhatsApp topic="declaraciones" /></div>
+          <div className="mt-10"><WhatsApp placement="cierre" topic="declaraciones" /></div>
 
         </div>
 

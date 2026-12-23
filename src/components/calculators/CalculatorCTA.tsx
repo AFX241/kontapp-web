@@ -12,7 +12,7 @@ export default function CalculatorCTA() {
         </div>
 
         <div className="flex flex-wrap gap-4">
-          <WhatsApp topic="herramientas">Consultar por WhatsApp</WhatsApp>
+          <WhatsApp placement="resultado" topic="herramientas">Consultar por WhatsApp</WhatsApp>
 
           <a
             href="mailto:contacto@kontapp.pe"

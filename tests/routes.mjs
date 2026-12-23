@@ -75,3 +75,17 @@ test("Conversiones limitadas a acciones y temas conocidos", async () => {
   assert.equal((await send("clic/constructor")).status, 400);
   assert.equal((await send("clic/software", "cross-site")).status, 403);
 });
+
+test("Contacto directo y cotización por especialidad", async () => {
+  const catalog = await (await fetch(base + "/servicios")).text();
+  assert.match(catalog, /<footer\b[^>]*>[\s\S]*?href="https:\/\/wa\.me\/51932361792\?text=/);
+  assert.match(catalog.split("<footer")[0], /href="https:\/\/wa\.me\/51932361792\?text=/);
+  for (const topic of ["contabilidad", "constitucion", "planillas", "declaraciones",
+    "sire", "tributaria", "herramientas", "software"]) {
+    const path = topic === "software" ? "/software" :
+      "/servicios/" + (topic === "herramientas" ? "herramientas-contables" : topic);
+    const html = (await (await fetch(base + path)).text()).split("<footer")[0];
+    assert.ok(html.includes('href="/contacto?servicio=' + topic + '#cotizar"'), path);
+    assert.match(html, /href="https:\/\/wa\.me\/51932361792\?text=/);
+  }
+});

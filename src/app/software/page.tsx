@@ -21,7 +21,8 @@ export default function Software() {
             <li key={question} className="rounded-2xl bg-white p-6 font-bold text-blue-950 shadow-sm">{question}</li>
           ))}
         </ul>
-        <WhatsApp topic="software">Consultar software por WhatsApp</WhatsApp>
+        <WhatsApp placement="directo" topic="software">Consultar software por WhatsApp</WhatsApp>
+        <Link href="/contacto?servicio=software#cotizar" className="mt-4 block w-fit py-2 font-semibold underline">Preparar mi consulta</Link>
         <p className="mt-10">¿Prefieres delegar la gestión? <Link href="/servicios" className="font-bold text-teal-800 underline">Ver Servicios Contables</Link></p>
       </div>
     </section>

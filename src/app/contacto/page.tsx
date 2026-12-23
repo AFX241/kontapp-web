@@ -1,6 +1,8 @@
 "use client";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { chat, inquiry, isTopic, topics } from "@/lib/contact";
+import { chat, quote, questions, isTopic, topics } from "@/lib/contact";
 import WhatsApp, { measure } from "@/components/WhatsApp";
 import { Mail, MapPin, Send } from "lucide-react";
 
@@ -56,7 +58,7 @@ export default function ContactoPage() {
             </div>
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <WhatsApp topic="servicios">WhatsApp +51 932 361 792</WhatsApp>
+              <WhatsApp placement="directo" topic="servicios">WhatsApp +51 932 361 792</WhatsApp>
 
               <Link
                 href="mailto:contacto@kontapp.pe"
@@ -71,52 +73,16 @@ export default function ContactoPage() {
           {/* FORMULARIO */}
 
           <div className="rounded-3xl border bg-white p-5 sm:p-10 shadow-sm">
-            <h2 className="text-3xl font-bold">Solicita una cotización</h2>
+            <h2 id="cotizar" className="scroll-mt-24 text-3xl font-bold">Solicita una cotización</h2>
 
             <p className="mt-3 text-slate-600">
               Revisa y envía tu consulta en WhatsApp. Evita incluir claves o
               datos financieros. Al continuar, WhatsApp recibirá el texto para que puedas revisarlo antes de enviarlo.
             </p>
 
-            <form
-              method="post"
-              onSubmit={(event) => {
-                event.preventDefault();
-                const data = new FormData(event.currentTarget);
-                const topic = data.get("Servicio");
-                if (!isTopic(topic)) return;
-                const details = String(data.get("Consulta") ?? "").trim();
-                measure("formulario", topic);
-                window.location.assign(chat([inquiry(topic), details].filter(Boolean).join("\n")));
-              }}
-              className="mt-8 space-y-6"
-            >
-              <label className="block font-bold" htmlFor="topic">¿Qué necesitas?</label>
-              <select id="topic" name="Servicio" required
-                className="w-full rounded-xl border p-4">
-                <option value="">Selecciona un servicio</option>
-                {Object.entries(topics).map(([key, label]) => (
-                  <option key={key} value={key}>{label}</option>
-                ))}
-              </select>
-
-              <textarea
-                name="Consulta"
-                aria-label="Consulta"
-                maxLength={500}
-                rows={4}
-                placeholder="Detalles opcionales, por ejemplo, número de trabajadores o periodo a declarar."
-                className="w-full rounded-xl border p-4 outline-none focus:border-blue-600"
-              />
-
-              <button
-                type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-4 font-bold text-white transition hover:opacity-90"
-              >
-                <Send size={20} />
-                Continuar en WhatsApp
-              </button>
-            </form>
+            <Suspense fallback={<WhatsApp placement="atajo" topic="servicios" />}>
+              <QuoteRequest />
+            </Suspense>
           </div>
         </div>
       </section>
@@ -162,5 +128,68 @@ function InfoCard({
         <p className="mt-1 text-slate-600">{value}</p>
       </div>
     </div>
+  );
+}
+
+
+function QuoteRequest() {
+  const value = useSearchParams().get("servicio");
+  const initial = isTopic(value) ? value : "";
+  return <QuoteForm key={initial} initial={initial} />;
+}
+
+function QuoteForm({ initial }: { initial: string }) {
+  const [selected, setSelected] = useState(initial);
+  return (
+    <form
+      method="post"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const topic = data.get("Servicio");
+        if (!isTopic(topic)) return;
+        const details = String(data.get("Consulta") ?? "").trim();
+        const answer = String(data.get("Respuesta") ?? "");
+        measure("formulario", topic, "form");
+        window.location.assign(chat(quote(topic, answer, details)));
+      }}
+      className="mt-8 space-y-6"
+    >
+      <label className="block font-bold" htmlFor="topic">¿Qué necesitas?</label>
+      <select id="topic" name="Servicio" required
+        value={selected} onChange={event => setSelected(event.target.value)}
+        className="w-full rounded-xl border p-4">
+        <option value="">Selecciona un servicio</option>
+        {Object.entries(topics).map(([key, label]) => (
+          <option key={key} value={key}>{label}</option>
+        ))}
+      </select>
+
+      {isTopic(selected) && (
+        <label key={selected} className="block font-semibold">
+          {questions[selected]} <span className="font-normal">(opcional)</span>
+          <input name="Respuesta" maxLength={80} className="mt-2 w-full rounded-xl border p-4 font-normal" />
+        </label>
+      )}
+      <textarea
+        name="Consulta"
+        aria-label="Consulta"
+        maxLength={500}
+        rows={4}
+        placeholder="Detalles opcionales, por ejemplo, número de trabajadores o periodo a declarar."
+        className="w-full rounded-xl border p-4 outline-none focus:border-blue-600"
+      />
+
+      <button
+        type="submit"
+        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-4 font-bold text-white transition hover:opacity-90"
+      >
+        <Send size={20} />
+        Continuar en WhatsApp
+      </button>
+      <WhatsApp placement="atajo" topic={isTopic(selected) ? selected : "servicios"}>
+        Consultar sin formulario
+      </WhatsApp>
+    </form>
   );
 }
