@@ -1,4 +1,4 @@
-import WhatsApp from "@/components/WhatsApp";
+import WhatsApp, { ServiceContact } from "@/components/WhatsApp";
 import {
   Building2,
   CheckCircle2,
@@ -45,7 +45,7 @@ export default function ContabilidadPage() {
             Gestionamos la contabilidad de tu empresa para que cumplas con SUNAT
             y puedas tomar mejores decisiones financieras.
           </p>
-          <div className="mt-6"><WhatsApp topic="contabilidad" /></div>
+          <ServiceContact topic="contabilidad" />
 
         </div>
 
@@ -151,7 +151,7 @@ export default function ContabilidadPage() {
             Consulta el alcance y el precio del servicio.
           </p>
 
-          <div className="mt-10"><WhatsApp topic="contabilidad" /></div>
+          <div className="mt-10"><WhatsApp placement="cierre" topic="contabilidad" /></div>
 
         </div>
 

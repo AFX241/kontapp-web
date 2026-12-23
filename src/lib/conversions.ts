@@ -1,10 +1,9 @@
 import { isTopic, type Topic } from "./contact";
 
-type Count = { action: string; topic: Topic; count: number };
+import { pages, placements } from "./attribution";
+import type { Conversion } from "./conversionStore";
 
-export function conversionHandler(report?: (entry: Count) => void, now = Date.now) {
-  // Fixed vocabulary bounds the maps even when clients forge headers.
-  const totals = new Map<string, Count>();
+export function conversionHandler(report?: (entry: Conversion) => Promise<void>, now = Date.now) {
   const byTopic = new Map<Topic, number>();
   let minute = -1;
   let attempts = 0;
@@ -25,8 +24,6 @@ export function conversionHandler(report?: (entry: Count) => void, now = Date.no
       const time = now();
       const current = Math.floor(time / 60000);
       if (minute !== current) {
-        if (report && current === minute + 1) totals.forEach(entry => report(entry));
-        totals.clear();
         byTopic.clear();
         minute = current;
         attempts = 0;
@@ -59,15 +56,23 @@ export function conversionHandler(report?: (entry: Count) => void, now = Date.no
       return reply(400);
     }
     const key = new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes);
-    const [action, topic, extra] = key.split("/");
+    const [action, topic, page, placement, extra] = key.split("/");
     if (size !== length || extra !== undefined || !isTopic(topic) ||
-        !["clic", "formulario"].includes(action)) return reply(400);
+        (action !== "clic" && action !== "formulario")) return reply(400);
+    // Old clients sent only action/topic.
+    if (page !== undefined && (!Object.values(pages).includes(page) ||
+        !(action === "formulario" ? page === "contacto" && placement === "form"
+          : placements.some(value => value === placement)))) return reply(400);
 
     rotate();
     const used = byTopic.get(topic) ?? 0;
     if (used >= 20) return rateLimited();
     byTopic.set(topic, used + 1);
-    if (report) totals.set(key, { action, topic, count: (totals.get(key)?.count ?? 0) + 1 });
+    try {
+      await report?.({ minute, action, topic, page: page ?? "legacy", placement: placement ?? "legacy" });
+    } catch {
+      return reply(503);
+    }
     return reply(204);
   };
 }

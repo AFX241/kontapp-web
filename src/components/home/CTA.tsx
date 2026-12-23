@@ -7,7 +7,7 @@ export default function CTA() {
       <h2 className="text-3xl font-extrabold">¿Cuánto cuesta el servicio que necesitas?</h2>
       <p className="my-5">Indica el tipo de negocio y las tareas que quieres delegar.</p>
       <div className="flex flex-wrap items-center justify-center gap-6">
-        <WhatsApp topic="servicios" />
+        <WhatsApp placement="cierre" topic="servicios" />
         <Link href="/contacto" className="font-bold underline">Preparar mi solicitud</Link>
       </div>
     </section>

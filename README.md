@@ -38,8 +38,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Métricas de contacto y privacidad
 
 La medición está desactivada por defecto. El cliente solo envía eventos si
-NEXT_PUBLIC_CONVERSIONS_ENABLED=true al compilar. El servidor solo agrega y
-emite métricas con CONVERSIONS_ENABLED=true en ejecución. Con ambos apagados
+NEXT_PUBLIC_CONVERSIONS_ENABLED=true al compilar. El servidor solo escribe
+métricas con CONVERSIONS_ENABLED=true en ejecución. Con ambos apagados
 se mantienen la validación y los límites antiabuso de la API. Verificar la
 retención antes de activar ambas opciones. Lo siguiente aplica al activarlas.
 
@@ -55,25 +55,35 @@ chat. Las cabeceras dificultan envíos desde otras webs, pero pueden simularse.
 Los cupos son compartidos y se reinician al reciclar procesos. No constituyen
 una defensa distribuida contra DDoS.
 
-Los contadores en memoria se liquidan en la primera solicitud admisible del
-minuto siguiente. Si pasa más tiempo, se descartan al volver a recibir tráfico.
-Los reinicios y períodos de inactividad pueden causar subregistro. Para analizar
-la salida JSON, sumar count de event=whatsapp por action y topic, sin contar
-líneas. No mezclar con las versiones anteriores que registraban eventos sueltos.
+Con medición activa, cada solicitud aceptada espera un incremento atómico
+en D1 antes del 204. La tabla de sql/conversiones.sql agrupa por minuto UTC
+desde epoch, acción, servicio, página del evento y ubicación. Sumar total para
+obtener intentos. Los códigos de página están en src/lib/attribution.ts.
+La página del formulario es contacto. Los clientes antiguos que envían solo
+acción y servicio se agrupan bajo legacy. La API rechaza dimensiones libres.
+Si falta CONVERSIONS_DB o falla la escritura, responde 503. No hay cola ni
+reintento. Un fallo de red, un bloqueo de privacidad o una cuota agotada
+pueden reducir los conteos. Los límites siguen en memoria por proceso.
 
-Antes de publicar, el responsable del alojamiento debe verificar la eliminación
-automática de estos registros a los 7 días como máximo, incluidas copias y
-exportaciones. Revisar por separado los logs de acceso del proxy y evitar
-capturar cuerpos o parámetros. Si no se puede garantizar el plazo, desactivar
-la salida de métricas antes del despliegue. La aplicación no controla el
-borrado de los logs del proveedor. No se requiere una base de datos.
+La configuración de este repositorio mantiene la medición apagada. Para una
+activación futura en OpenNext se necesita revisar y autorizar por separado
+un enlace D1 CONVERSIONS_DB con el esquema indicado, capacidad sin coste
+y eliminación automática en un máximo de siete días, incluidas copias y
+exportaciones. El esquema no programa purgas. Si el proveedor no garantiza
+estas condiciones, mantener ambas opciones apagadas. No registrar cuerpos,
+parámetros ni información de contacto en los logs del proxy.
+
+Pruebas locales con Node 24 y npm test. El adaptador tests/sqlite.mjs ejecuta
+el SQL real contra un archivo temporal, lo cierra y vuelve a abrir. Para
+probar enlaces con npm run test:routes, usar TEST_BASE_URL apuntando a un
+servidor local con la medición del servidor desactivada.
 
 ## Cloudflare Workers Free
 
 Worker `kontapp-web`, Next.js 16.2.11, OpenNext 1.20.2 y Wrangler 4.176.0.
 Usar Node 24 (probado con 24.22.3). Instalar también devDependencies con
 `npm ci`. Mantener el lockfile. No se necesitan R2, Images, KV ni bases de
-datos. Las imágenes locales se sirven directamente. La autorreferencia del
+datos para el sitio sin medición. Las imágenes locales se sirven directamente. La autorreferencia del
 Worker debe conservar el nombre de wrangler.jsonc.
 
 ### Prueba exclusivamente local

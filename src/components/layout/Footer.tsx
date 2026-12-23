@@ -1,3 +1,4 @@
+import { FooterWhatsApp } from "@/components/WhatsApp";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
@@ -117,16 +118,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {process.env.NEXT_PUBLIC_CONVERSIONS_ENABLED === "true" && <p className="mt-8 text-sm text-slate-600">Para medir el interés en WhatsApp agrupamos los intentos por minuto, acción y servicio, sin incluir el mensaje ni datos de contacto en la medición.</p>}
+        {process.env.NEXT_PUBLIC_CONVERSIONS_ENABLED === "true" && <p className="mt-8 text-sm text-slate-600">Para medir el interés en WhatsApp agrupamos los intentos por minuto, acción, servicio, página y ubicación del botón, sin incluir el mensaje ni datos de contacto en la medición.</p>}
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row">
           <p>
             © {new Date().getFullYear()} KontApp. Todos los derechos reservados.
           </p>
 
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Contacto por WhatsApp
-          </span>
+          <FooterWhatsApp />
         </div>
       </div>
     </footer>

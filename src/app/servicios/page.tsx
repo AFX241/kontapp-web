@@ -1,3 +1,4 @@
+import WhatsApp from "@/components/WhatsApp";
 import Link from "next/link";
 import {
   Calculator,
@@ -160,12 +161,15 @@ export default function ServiciosPage() {
             Cuéntanos qué tareas necesitas delegar para solicitar una cotización.
           </p>
 
-          <Link
-            href="/contacto"
-            className="mt-10 inline-flex rounded-2xl bg-white px-4 sm:px-8 py-4 text-lg font-bold text-blue-700"
-          >
-            Solicitar cotización
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <WhatsApp placement="catalogo" topic="servicios" />
+            <Link
+              href="/contacto#cotizar"
+              className="inline-flex rounded-2xl bg-white px-4 sm:px-8 py-4 text-lg font-bold text-blue-700"
+            >
+              Preparar mi cotización
+            </Link>
+          </div>
         </div>
       </section>
     </main>
